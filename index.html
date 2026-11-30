@@ -1,0 +1,3735 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="putih" data-size="normal">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pulang dari Ruang Tunggu Validasi | By : Imam Nur Hidayat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-page: #FFFFFF;
+    --bg-card-white: #FFFFFF;
+    --text-main: #111111;
+    --text-muted: #444444;
+    --col-sage: #E8F3EC;
+    --col-peach: #FDF0E7;
+    --col-sky: #EBF4FB;
+    --col-lavender: #F3EEFA;
+    --col-cream: #FDF7E2;
+    --col-mint: #DFF3E4;
+    --col-danger: #FCEAE8;
+    --btn-dark: #111111;
+    --btn-dark-text: #FFFFFF;
+    --toolbar-bg: rgba(255, 255, 255, 0.94);
+    --shadow-soft: 0 8px 26px rgba(17, 17, 17, 0.06);
+    --base-font: 17px;
+  }
+
+  html[data-theme="krem"] {
+    --bg-page: #FAF6EE;
+    --bg-card-white: #FFFDF8;
+    --text-main: #1B1917;
+    --text-muted: #4D473F;
+    --col-sage: #E5EFE7;
+    --col-peach: #F9E9DC;
+    --col-sky: #E5EFF8;
+    --col-lavender: #EFE8F6;
+    --col-cream: #F7EED3;
+    --col-mint: #D9EEDF;
+    --toolbar-bg: rgba(250, 246, 238, 0.95);
+  }
+
+  html[data-theme="malam"] {
+    --bg-page: #181A1F;
+    --bg-card-white: #23262E;
+    --text-main: #F3F4F6;
+    --text-muted: #C2C7D0;
+    --col-sage: #233229;
+    --col-peach: #352922;
+    --col-sky: #212E3B;
+    --col-lavender: #2C2536;
+    --col-cream: #342F20;
+    --col-mint: #21382B;
+    --col-danger: #3D2526;
+    --btn-dark: #E8F3EC;
+    --btn-dark-text: #111111;
+    --toolbar-bg: rgba(24, 26, 31, 0.94);
+    --shadow-soft: 0 8px 26px rgba(0, 0, 0, 0.35);
+  }
+
+  html[data-size="normal"] { --base-font: 17px; }
+  html[data-size="besar"] { --base-font: 19.5px; }
+  html[data-size="ekstra"] { --base-font: 22px; }
+  html[data-size="super"] { --base-font: 24.5px; }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: var(--base-font);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Poppins", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.78;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0 0 16px 0;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  /* Sticky Reader Preferences Toolbar */
+  .top-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background-color: var(--toolbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 14px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .toolbar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tb-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tb-btn {
+    border: none;
+    border-radius: 999px;
+    background-color: var(--col-sky);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .tb-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .tb-btn.active {
+    background-color: var(--btn-dark);
+    color: var(--btn-dark-text);
+  }
+
+  .tb-btn-pdf {
+    background-color: var(--col-sage);
+  }
+
+  .tb-btn-name {
+    background-color: var(--col-peach);
+  }
+
+  /* Header Dropdown Menus */
+  .tb-dropdown {
+    position: relative;
+  }
+
+  .tb-dd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .tb-caret {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    transition: transform 0.2s ease;
+  }
+
+  .tb-dropdown.open .tb-caret {
+    transform: rotate(180deg);
+  }
+
+  .tb-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 150;
+    min-width: 225px;
+    background-color: var(--bg-card-white);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 14px 36px rgba(17, 17, 17, 0.14);
+    display: none;
+  }
+
+  html[data-theme="malam"] .tb-dropdown-menu {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .tb-dropdown.open .tb-dropdown-menu {
+    display: block;
+  }
+
+  .tb-dropdown-menu.align-right {
+    left: auto;
+    right: 0;
+  }
+
+  .tb-menu-toc {
+    width: 345px;
+    max-width: calc(100vw - 28px);
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .tb-menu-heading {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 10px 10px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tb-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    background-color: transparent;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 4px;
+    transition: background-color 0.15s ease;
+  }
+
+  .tb-menu-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .tb-menu-item:hover {
+    background-color: var(--col-sky);
+  }
+
+  .tb-menu-item.active {
+    background-color: var(--btn-dark);
+    color: var(--btn-dark-text);
+  }
+
+  .tb-menu-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tb-size-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    padding: 3px 8px;
+    border-radius: 9px;
+    background-color: var(--col-lavender);
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  .tb-menu-item.active .tb-size-badge {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--btn-dark-text);
+  }
+
+  html[data-theme="malam"] .tb-menu-item.active .tb-size-badge {
+    background-color: rgba(17, 17, 17, 0.15);
+    color: #111111;
+  }
+
+  .tb-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1.5px rgba(17, 17, 17, 0.18);
+  }
+
+  .tb-swatch-putih { background-color: #FFFFFF; }
+  .tb-swatch-krem { background-color: #FAF0DC; }
+  .tb-swatch-malam { background-color: #181A1F; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35); }
+
+  .tb-toc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 13px;
+    padding: 9px 11px;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    transition: background-color 0.15s ease;
+  }
+
+  .tb-toc-link:last-child {
+    margin-bottom: 0;
+  }
+
+  .tb-toc-link:hover {
+    background-color: var(--col-sage);
+  }
+
+  .tb-toc-link-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .tb-toc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background-color: var(--col-sky);
+    font-weight: 800;
+    font-size: 0.74rem;
+    flex-shrink: 0;
+  }
+
+  .tb-toc-done {
+    display: none;
+    background-color: var(--col-mint);
+    color: var(--text-main);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tb-toc-done.done {
+    display: inline-block;
+  }
+
+  .tb-btn-font {
+    background-color: var(--col-lavender);
+  }
+
+  .tb-btn-bg {
+    background-color: var(--col-cream);
+  }
+
+  /* Main Container */
+  .ebook-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 18px 64px 18px;
+  }
+
+  /* Pastel Column Cards */
+  .col-sage { background-color: var(--col-sage); }
+  .col-peach { background-color: var(--col-peach); }
+  .col-sky { background-color: var(--col-sky); }
+  .col-lavender { background-color: var(--col-lavender); }
+  .col-cream { background-color: var(--col-cream); }
+  .col-mint { background-color: var(--col-mint); }
+
+  .card-block {
+    border-radius: 24px;
+    padding: 26px 26px;
+    margin-bottom: 22px;
+  }
+
+  .pill-tag {
+    display: inline-block;
+    background-color: var(--bg-card-white);
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  /* Cover Section */
+  .cover-section {
+    margin-bottom: 44px;
+  }
+
+  .cover-hero {
+    text-align: center;
+    border-radius: 28px;
+    padding: 36px 26px;
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-size: 2.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub {
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 22px auto;
+  }
+
+  .cover-quote-box {
+    background-color: var(--bg-card-white);
+    border-radius: 18px;
+    padding: 16px 22px;
+    max-width: 580px;
+    margin: 0 auto 20px auto;
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .cover-meta {
+    display: inline-block;
+    background-color: var(--bg-card-white);
+    border-radius: 18px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+
+  .cover-submeta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 12px auto 0 auto;
+  }
+
+  /* Personalization Card on Front Page */
+  .name-card {
+    border-radius: 24px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+  }
+
+  .name-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .text-input {
+    flex: 1 1 220px;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--bg-card-white);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 13px 16px;
+    outline: none;
+  }
+
+  /* Mood Navigation */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mood-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--bg-card-white);
+    border-radius: 18px;
+    padding: 16px 18px;
+    font-size: 0.94rem;
+    transition: transform 0.15s ease;
+  }
+
+  .mood-item:hover {
+    transform: translateY(-2px);
+  }
+
+  .mood-go {
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  /* TOC & Progress Bar */
+  .progress-wrap {
+    background-color: var(--bg-card-white);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin: 14px 0 18px 0;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: var(--col-sky);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--btn-dark);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .toc-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: transform 0.15s ease;
+  }
+
+  .toc-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .toc-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .toc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 36px;
+    border-radius: 12px;
+    background-color: var(--bg-card-white);
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .toc-title {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+
+  .toc-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .toc-badge {
+    display: none;
+    background-color: var(--btn-dark);
+    color: var(--btn-dark-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .toc-badge.done {
+    display: inline-block;
+  }
+
+  /* Chapter Sections */
+  .chapter-section {
+    margin-top: 52px;
+    scroll-margin-top: 78px;
+  }
+
+  .chap-header {
+    border-radius: 26px;
+    padding: 28px 26px;
+    margin-bottom: 20px;
+  }
+
+  .chap-title {
+    font-size: 1.68rem;
+    margin-bottom: 12px;
+  }
+
+  .chap-quote {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  /* Large Stickman Illustration Card */
+  .illus-card {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .illus-card svg {
+    width: 100%;
+    max-width: 580px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 24px;
+  }
+
+  html[data-theme="malam"] .illus-card svg {
+    filter: brightness(0.92);
+  }
+
+  .illus-caption {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin: 10px auto 0 auto;
+    max-width: 560px;
+  }
+
+  .prose-block {
+    margin-bottom: 22px;
+  }
+
+  .sub-heading {
+    font-size: 1.25rem;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  /* Pastel Comparison Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .compare-col {
+    border-radius: 22px;
+    padding: 20px 20px;
+  }
+
+  .compare-cell {
+    background-color: var(--bg-card-white);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .compare-cell:last-child {
+    margin-bottom: 0;
+  }
+
+  .callout-card {
+    border-radius: 22px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+
+  .callout-text {
+    font-size: 1.02rem;
+    font-weight: 500;
+    margin-bottom: 0;
+  }
+
+  /* Interactive Zone */
+  .interactive-zone {
+    border-radius: 26px;
+    padding: 26px 24px;
+    margin-bottom: 22px;
+  }
+
+  .zone-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .zone-lead {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .autosave-pill {
+    background-color: var(--bg-card-white);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .form-card {
+    background-color: var(--bg-card-white);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+  }
+
+  .quick-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quick-btn {
+    flex: 1 1 180px;
+    text-align: left;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--col-lavender);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .quick-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .quick-btn.selected {
+    background-color: var(--btn-dark);
+    color: var(--btn-dark-text);
+    font-weight: 700;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: var(--col-cream);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    transition: background-color 0.15s ease;
+  }
+
+  .check-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .check-row.checked-row {
+    background-color: var(--col-mint);
+  }
+
+  .check-input {
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: #111111;
+    cursor: pointer;
+  }
+
+  /* 7-Day Challenge Interactive Tracker Rows */
+  .day-tracker-row {
+    background-color: var(--col-cream);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: background-color 0.15s ease;
+  }
+
+  .day-tracker-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .day-tracker-row.checked-row {
+    background-color: var(--col-mint);
+  }
+
+  .day-tracker-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .day-note-input {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--bg-card-white);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    outline: none;
+  }
+
+  .curhat-area {
+    width: 100%;
+    min-height: 125px;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--col-peach);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    padding: 14px 16px;
+    resize: vertical;
+    outline: none;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-primary {
+    border: none;
+    border-radius: 14px;
+    background-color: var(--btn-dark);
+    color: var(--btn-dark-text);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    padding: 13px 22px;
+    cursor: pointer;
+  }
+
+  .btn-soft {
+    border: none;
+    border-radius: 14px;
+    background-color: var(--bg-card-white);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 13px 18px;
+    cursor: pointer;
+  }
+
+  .btn-cancel {
+    border: none;
+    border-radius: 14px;
+    background-color: var(--bg-card-white);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 12px 18px;
+    cursor: pointer;
+  }
+
+  .confirm-panel {
+    display: none;
+    background-color: var(--col-cream);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+
+  .confirm-panel.show {
+    display: block;
+  }
+
+  .confirm-panel.danger-panel {
+    background-color: var(--col-danger);
+  }
+
+  .status-banner {
+    display: none;
+    background-color: var(--col-mint);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+
+  .status-banner.show {
+    display: block;
+  }
+
+  /* Book References */
+  .refs-list {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 0.9rem;
+  }
+
+  .refs-list li {
+    margin-bottom: 8px;
+  }
+
+  /* Chapter Navigation & Footer */
+  .chap-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0 14px 0;
+  }
+
+  .nav-btn {
+    flex: 1 1 130px;
+    text-align: center;
+    background-color: var(--col-sage);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .nav-btn-center {
+    background-color: var(--col-lavender);
+  }
+
+  .mini-footer {
+    background-color: var(--col-cream);
+    border-radius: 14px;
+    padding: 11px 16px;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  /* Reflection Summary Modal (for PDF Export) */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background-color: rgba(17, 17, 17, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--bg-page);
+    border-radius: 26px;
+    padding: 28px 26px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .summary-entry {
+    background-color: var(--col-sky);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  .summary-entry-white {
+    background-color: var(--bg-card-white);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    white-space: pre-wrap;
+  }
+
+  /* Dedicated Print Sheet (Only Visible When Printing Reflection PDF) */
+  #print-reflection-sheet {
+    display: none;
+  }
+
+  @media print {
+    body.printing-reflections .top-toolbar,
+    body.printing-reflections .ebook-container,
+    body.printing-reflections .modal-overlay {
+      display: none !important;
+    }
+    body.printing-reflections #print-reflection-sheet {
+      display: block !important;
+      background: #FFFFFF !important;
+      color: #111111 !important;
+      padding: 10px;
+    }
+    .print-box {
+      background-color: #F4F8F5 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+    .print-note {
+      background-color: #FFFFFF !important;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+    body:not(.printing-reflections) .top-toolbar,
+    body:not(.printing-reflections) .chap-nav,
+    body:not(.printing-reflections) .action-row {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cover-title { font-size: 1.85rem; }
+    .chap-title { font-size: 1.4rem; }
+    .card-block, .chap-header, .interactive-zone { padding: 20px 18px; }
+    .toolbar-inner { justify-content: center; }
+    .tb-dropdown { position: static; }
+    .tb-dropdown-menu,
+    .tb-dropdown-menu.align-right,
+    .tb-menu-toc {
+      position: fixed;
+      top: 76px;
+      left: 14px;
+      right: 14px;
+      width: auto;
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOOLBAR KENYAMANAN BACA ==================== -->
+<header class="top-toolbar" aria-label="Pengaturan Baca">
+  <div class="toolbar-inner">
+    <div class="tb-group">
+      <!-- DROPDOWN DAFTAR ISI BAB 1 SAMPAI SELESAI -->
+      <div class="tb-dropdown" data-dropdown="toc">
+        <button type="button" class="tb-btn tb-dd-trigger" aria-expanded="false" aria-haspopup="true">
+          <span>Daftar Isi (<span id="tb-progress">0/10</span>)</span>
+          <span class="tb-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="tb-dropdown-menu tb-menu-toc" role="menu" aria-label="Daftar Isi Bab 1 sampai Selesai">
+          <div class="tb-menu-heading">
+            <span>Daftar Bab (Bab 1 sampai Selesai)</span>
+            <span id="tb-toc-subprog">0/10 Selesai</span>
+          </div>
+          <a href="#sampul" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">★</span><span>Sampul &amp; Nama Pribadi</span></span>
+          </a>
+          <a href="#pengantar" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">Hi</span><span>Pengantar &amp; Navigasi Suasana Hati</span></span>
+          </a>
+          <a href="#bab1" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">01</span><span>Masa Lalu Itu Catatan, Bukan Vonis</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab1">Selesai</span>
+          </a>
+          <a href="#bab2" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">02</span><span>Capeknya Jadi Aktor di Hidup Sendiri</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab2">Selesai</span>
+          </a>
+          <a href="#bab3" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">03</span><span>Menaruh Koper yang Bukan Milikmu</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab3">Selesai</span>
+          </a>
+          <a href="#bab4" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">04</span><span>Jebakan Halus Bernama Haus Pujian</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab4">Selesai</span>
+          </a>
+          <a href="#bab5" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">05</span><span>Turun dari Tangga, Duduk Sama Rata</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab5">Selesai</span>
+          </a>
+          <a href="#bab6" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">06</span><span>Harga Tiket Bernama &ldquo;Tidak Disukai&rdquo;</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab6">Selesai</span>
+          </a>
+          <a href="#bab7" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">07</span><span>Berani Jadi Orang Biasa Saja</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab7">Selesai</span>
+          </a>
+          <a href="#bab8" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">08</span><span>Dari Minta Diperhatikan ke Memberi Arti</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab8">Selesai</span>
+          </a>
+          <a href="#bab9" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">09</span><span>Kamu Bukan Pusat Semesta (dan Itu Lega)</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab9">Selesai</span>
+          </a>
+          <a href="#bab10" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">10</span><span>Menari di Detik Ini, Bukan Menunggu Finis</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="bab10">Selesai</span>
+          </a>
+          <a href="#tantangan7h" class="tb-toc-link" role="menuitem">
+            <span class="tb-toc-link-left"><span class="tb-toc-num">7H</span><span>Tantangan Santai 7 Hari, Referensi &amp; Penutup</span></span>
+            <span class="tb-toc-done" data-header-toc-badge="tantangan7h">Tuntas</span>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" id="tb-edit-name" class="tb-btn tb-btn-name">Halo, <span class="reader-name-short">Teman</span></button>
+    </div>
+
+    <div class="tb-group">
+      <!-- DROPDOWN UKURAN FONT -->
+      <div class="tb-dropdown" data-dropdown="font">
+        <button type="button" class="tb-btn tb-btn-font tb-dd-trigger" aria-expanded="false" aria-haspopup="true">
+          <span>Ukuran Font (<span id="tb-size-label">A</span>)</span>
+          <span class="tb-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="tb-dropdown-menu align-right" role="menu" aria-label="Pilihan Ukuran Font">
+          <div class="tb-menu-heading"><span>Pilih Ukuran Font</span></div>
+          <button type="button" class="tb-menu-item" data-set-size="normal" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-size-badge">A</span><span>Normal</span></span>
+          </button>
+          <button type="button" class="tb-menu-item" data-set-size="besar" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-size-badge">A+</span><span>Besar</span></span>
+          </button>
+          <button type="button" class="tb-menu-item" data-set-size="ekstra" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-size-badge">A++</span><span>Ekstra Besar</span></span>
+          </button>
+          <button type="button" class="tb-menu-item" data-set-size="super" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-size-badge">A+++</span><span>Super Besar</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DROPDOWN WARNA BACKGROUND -->
+      <div class="tb-dropdown" data-dropdown="theme">
+        <button type="button" class="tb-btn tb-btn-bg tb-dd-trigger" aria-expanded="false" aria-haspopup="true">
+          <span>Warna Background (<span id="tb-theme-label">Putih</span>)</span>
+          <span class="tb-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="tb-dropdown-menu align-right" role="menu" aria-label="Pilihan Warna Background">
+          <div class="tb-menu-heading"><span>Pilih Warna Background</span></div>
+          <button type="button" class="tb-menu-item" data-set-theme="putih" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-swatch tb-swatch-putih"></span><span>Putih Bersih</span></span>
+          </button>
+          <button type="button" class="tb-menu-item" data-set-theme="krem" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-swatch tb-swatch-krem"></span><span>Krem Hangat</span></span>
+          </button>
+          <button type="button" class="tb-menu-item" data-set-theme="malam" role="menuitem">
+            <span class="tb-menu-left"><span class="tb-swatch tb-swatch-malam"></span><span>Mode Malam</span></span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="open-pdf-modal" class="tb-btn tb-btn-pdf">Simpan Refleksi (PDF)</button>
+    </div>
+  </div>
+</header>
+
+<main class="ebook-container">
+
+  <!-- ==================== SAMPUL ==================== -->
+  <section id="sampul" class="cover-section">
+    <div class="cover-hero col-sky">
+      <span class="pill-tag">EBOOK &amp; JURNAL REFLEKSI INTERAKTIF</span>
+      <h1 class="cover-title">Pulang dari Ruang Tunggu Validasi</h1>
+      <p class="cover-sub">Obrolan santai dan latihan praktis buat kamu yang capek menunggu disukai semua orang sebelum berani hidup tenang.</p>
+
+      <div class="illus-card" style="margin-bottom: 20px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman berjalan keluar meninggalkan papan Ruang Tunggu Validasi dan koper Ekspektasi menuju Hidupku Sendiri">
+          <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+          <!-- Sun top right -->
+          <circle cx="470" cy="70" r="30" fill="#FDF7E2"/>
+          <line x1="470" y1="24" x2="470" y2="34" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="508" y1="42" x2="500" y2="50" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="514" y1="70" x2="504" y2="70" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="432" y1="42" x2="440" y2="50" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Thought pills -->
+          <rect x="66" y="42" width="134" height="34" rx="17" fill="#FCEAE8"/>
+          <text x="133" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Nanti dikira egois?</text>
+
+          <rect x="266" y="32" width="128" height="34" rx="17" fill="#E8F3EC"/>
+          <text x="330" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Kok beda sendiri?</text>
+
+          <rect x="190" y="88" width="146" height="34" rx="17" fill="#EBF4FB"/>
+          <text x="263" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Harus disukai semua?</text>
+
+          <!-- Warm backdrop behind waiting room -->
+          <ellipse cx="145" cy="212" rx="108" ry="62" fill="#FDF0E7"/>
+
+          <!-- Signpost Ruang Tunggu Validasi -->
+          <line x1="88" y1="186" x2="88" y2="270" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="34" y="138" width="110" height="50" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+          <text x="89" y="159" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111111">RUANG TUNGGU</text>
+          <text x="89" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C2410C">VALIDASI</text>
+
+          <!-- Suitcase Ekspektasi -->
+          <path d="M 172 214 L 172 202 L 204 202 L 204 214" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="150" y="214" width="76" height="52" rx="10" fill="#FDE6D8"/>
+          <text x="188" y="244" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Ekspektasi</text>
+
+          <!-- Ground & dashed path -->
+          <path d="M 32 272 Q 280 264 528 272" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 340 272 L 502 256" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+          <!-- Movement lines -->
+          <line x1="306" y1="216" x2="328" y2="216" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="312" y1="226" x2="332" y2="226" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Walking Happy Stickman -->
+          <circle cx="378" cy="144" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+          <path d="M 367 140 Q 371 135 375 140" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M 381 140 Q 385 135 389 140" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M 370 151 Q 378 158 386 151" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="378" y1="168" x2="378" y2="226" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 378 184 L 346 206" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 378 184 L 404 198 L 418 186" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 378 226 L 348 272" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 378 226 L 404 270" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Hidupku Sendiri Pill -->
+          <rect x="412" y="204" width="122" height="36" rx="18" fill="#E8F3EC"/>
+          <text x="473" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Hidupku Sendiri →</text>
+        </svg>
+      </div>
+
+      <div class="cover-quote-box">
+        &ldquo;Kebebasan sejati dimulai saat kamu berhenti menjadikan tepuk tangan orang lain sebagai syarat untuk merasa cukup.&rdquo;
+      </div>
+
+      <div class="cover-meta">by Imam Nur Hidayat (imam bercerita)</div>
+      <p class="cover-submeta">Terinspirasi dari gagasan psikologi Alfred Adler &amp; <em>Berani Tidak Disukai</em></p>
+    </div>
+
+    <!-- SAPAAN NAMA PRIBADI -->
+    <div id="personalisasi-box" class="name-card col-peach">
+      <span class="pill-tag">JADIKAN EBOOK INI JURNAL PRIBADIMU</span>
+      <h2 style="font-size: 1.25rem; margin-bottom: 6px;">Mau dipanggil siapa di jurnal ini?</h2>
+      <p style="font-size: 0.92rem; margin-bottom: 0;">Ketik nama panggilanmu di bawah ini supaya sapaan di pengantar, afirmasi refleksi, sampai penutup otomatis menyesuaikan. Semua ceklis dan curhatanmu tersimpan aman di perangkatmu sendiri.</p>
+      <form id="name-form" class="name-form-row">
+        <input type="text" id="reader-name-input" class="text-input" placeholder="Contoh: Rina, Dimas, atau panggilan akrabmu..."/>
+        <button type="submit" class="btn-primary">Simpan Nama</button>
+      </form>
+      <div id="name-saved-msg" class="status-banner" style="margin-top: 12px;"></div>
+    </div>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- ==================== PENGANTAR ==================== -->
+  <section id="pengantar" class="chapter-section" style="margin-top: 24px;">
+    <div class="card-block col-sky">
+      <span class="pill-tag">SEBELUM MULAI MEMBACA</span>
+      <h2 class="chap-title">Halo <span class="reader-name">Kamu</span>, Tarik Napas Sebentar Ya</h2>
+      <p>Halo <strong class="reader-name">Teman</strong>! Pernah nggak kamu merasa lelah seharian, padahal secara fisik pekerjaanmu tidak terlalu berat? Sering kali yang menguras tenaga bukanlah pekerjaannya, melainkan pikiran di kepala yang terus bertanya: <em>&ldquo;Tadi aku kedengaran aneh nggak ya?&rdquo;</em>, <em>&ldquo;Jangan-jangan dia tersinggung?&rdquo;</em>, atau <em>&ldquo;Gimana caranya biar semua orang senang sama aku?&rdquo;</em></p>
+      <p>Buku saku sekaligus jurnal interaktif ini lahir dari gagasan psikologi individual Alfred Adler yang dipopulerkan kembali oleh Ichiro Kishimi dan Fumitake Koga lewat <strong>Berani Tidak Disukai (2018)</strong>. Alih-alih membahas teori berat, kita akan mengobrol santai layaknya teman ngopi tentang bagaimana pelan-pelan pulang dari kebiasaan mengejar validasi.</p>
+      <div class="callout-card col-sage" style="margin-bottom: 0;">
+        <span class="pill-tag">CARA MEMAKAI JURNAL INTERAKTIF INI</span>
+        <p class="callout-text" style="font-size: 0.95rem;">Kamu tidak perlu menyelesaikan sepuluh bab sekaligus. Baca satu bab saat pikiran sedang ramai, amati ilustrasi stickman di awal bab, pilih Cek Cepat, centang kotak refleksi dengan jujur, lalu ketik jawaban singkat di Ruang Curhat yang tersedia. Tidak ada jawaban benar atau salah—yang penting jujur kepada dirimu sendiri.</p>
+      </div>
+    </div>
+
+    <div class="card-block col-lavender">
+      <span class="pill-tag">PIKIRAN LAGI RAMAI DI BAGIAN MANA?</span>
+      <h3 style="font-size: 1.18rem; margin-bottom: 6px;">Langsung Lompat ke Bab yang Paling Pas</h3>
+      <p style="font-size: 0.92rem; margin-bottom: 4px;">Klik salah satu kondisi di bawah kalau kamu pengen langsung membaca bab yang paling nyambung sama perasaanmu hari ini:</p>
+      <div class="mood-grid">
+        <a href="#bab1" class="mood-item">
+          <span>Merasa terhambat atau terkunci oleh luka dan kegagalan masa lalu</span>
+          <span class="mood-go">Ke Bab 1 →</span>
+        </a>
+        <a href="#bab2" class="mood-item">
+          <span>Lagi capek jadi people pleaser dan susah bilang &ldquo;tidak&rdquo; ke orang lain</span>
+          <span class="mood-go">Ke Bab 2 →</span>
+        </a>
+        <a href="#bab3" class="mood-item">
+          <span>Cemas memikirkan reaksi, komentar, atau kekecewaan orang lain</span>
+          <span class="mood-go">Ke Bab 3 →</span>
+        </a>
+        <a href="#bab5" class="mood-item">
+          <span>Gampang minder atau malah sibuk membandingkan diri dengan orang lain</span>
+          <span class="mood-go">Ke Bab 5 →</span>
+        </a>
+        <a href="#bab7" class="mood-item">
+          <span>Tertekan harus selalu tampil spesial, produktif, dan sempurna</span>
+          <span class="mood-go">Ke Bab 7 →</span>
+        </a>
+        <a href="#bab9" class="mood-item">
+          <span>Malu berlebihan dan kepikiran kesalahan kecil saat bersama orang lain</span>
+          <span class="mood-go">Ke Bab 9 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAFTAR ISI INTERAKTIF ==================== -->
+  <section id="daftar-isi" class="chapter-section">
+    <div class="card-block col-cream">
+      <span class="pill-tag">PETA PERJALANAN 10 BAB</span>
+      <h2 class="chap-title">Daftar Isi Interaktif</h2>
+      <p style="font-size: 0.94rem; margin-bottom: 0;">Kamu nggak harus membaca urut dari awal. Klik bab mana pun yang paling memanggil hatimu hari ini. Setiap kali kamu klik <strong>Konfirmasi &amp; Simpan</strong> di akhir bab, progresmu otomatis tercatat di sini.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span>Progres Jurnal <span class="reader-name">Kamu</span></span>
+          <span id="toc-progress-text">0 dari 10 Bab Selesai</span>
+        </div>
+        <div class="progress-track">
+          <div id="toc-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <a href="#bab1" class="toc-card col-sage">
+        <div class="toc-left">
+          <span class="toc-num">01</span>
+          <div>
+            <div class="toc-title">Masa Lalu Itu Catatan, Bukan Vonis</div>
+            <div class="toc-sub">Melihat hidup dari tujuan hari ini, bukan sekadar dikunci luka lama.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab1">Selesai</span>
+      </a>
+      <a href="#bab2" class="toc-card col-peach">
+        <div class="toc-left">
+          <span class="toc-num">02</span>
+          <div>
+            <div class="toc-title">Capeknya Jadi Aktor di Hidup Sendiri</div>
+            <div class="toc-sub">Mengenali pola <em>people pleasing</em> yang diam-diam menguras energi.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab2">Selesai</span>
+      </a>
+      <a href="#bab3" class="toc-card col-sky">
+        <div class="toc-left">
+          <span class="toc-num">03</span>
+          <div>
+            <div class="toc-title">Menaruh Koper yang Bukan Milikmu</div>
+            <div class="toc-sub">Memisahkan mana tugasmu dan mana reaksi orang lain.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab3">Selesai</span>
+      </a>
+      <a href="#bab4" class="toc-card col-lavender">
+        <div class="toc-left">
+          <span class="toc-num">04</span>
+          <div>
+            <div class="toc-title">Jebakan Halus Bernama Haus Pujian</div>
+            <div class="toc-sub">Melepas ketergantungan pada pujian dan rasa takut berlebihan pada kritik.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab4">Selesai</span>
+      </a>
+      <a href="#bab5" class="toc-card col-cream">
+        <div class="toc-left">
+          <span class="toc-num">05</span>
+          <div>
+            <div class="toc-title">Turun dari Tangga, Duduk Sama Rata</div>
+            <div class="toc-sub">Mengubah relasi vertikal penuh perbandingan menjadi relasi setara.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab5">Selesai</span>
+      </a>
+      <a href="#bab6" class="toc-card col-sage">
+        <div class="toc-left">
+          <span class="toc-num">06</span>
+          <div>
+            <div class="toc-title">Harga Tiket Bernama &ldquo;Tidak Disukai&rdquo;</div>
+            <div class="toc-sub">Berdamai dengan risiko tidak cocok dengan semua orang demi kebebasan.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab6">Selesai</span>
+      </a>
+      <a href="#bab7" class="toc-card col-peach">
+        <div class="toc-left">
+          <span class="toc-num">07</span>
+          <div>
+            <div class="toc-title">Berani Jadi Orang Biasa Saja</div>
+            <div class="toc-sub">Melepas tuntutan tampil spesial agar hati terasa jauh lebih lapang.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab7">Selesai</span>
+      </a>
+      <a href="#bab8" class="toc-card col-sky">
+        <div class="toc-left">
+          <span class="toc-num">08</span>
+          <div>
+            <div class="toc-title">Dari Minta Diperhatikan ke Memberi Arti</div>
+            <div class="toc-sub">Menumbuhkan rasa berharga lewat kontribusi kecil yang nyata.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab8">Selesai</span>
+      </a>
+      <a href="#bab9" class="toc-card col-lavender">
+        <div class="toc-left">
+          <span class="toc-num">09</span>
+          <div>
+            <div class="toc-title">Kamu Bukan Pusat Semesta (dan Itu Lega)</div>
+            <div class="toc-sub">Meredakan cemas merasa diawasi dan belajar percaya secara sehat.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab9">Selesai</span>
+      </a>
+      <a href="#bab10" class="toc-card col-cream">
+        <div class="toc-left">
+          <span class="toc-num">10</span>
+          <div>
+            <div class="toc-title">Menari di Detik Ini, Bukan Menunggu Finis</div>
+            <div class="toc-sub">Menikmati momen &ldquo;di sini dan saat ini&rdquo; tanpa menunda rasa cukup.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="bab10">Selesai</span>
+      </a>
+      <a href="#tantangan7h" class="toc-card col-mint">
+        <div class="toc-left">
+          <span class="toc-num">7H</span>
+          <div>
+            <div class="toc-title">Tantangan Santai 7 Hari: Pulang ke Diri Sendiri</div>
+            <div class="toc-sub">Tabel pelacak aksi harian, catatan rasa, surat singkat untuk diri sendiri, dan referensi buku.</div>
+          </div>
+        </div>
+        <span class="toc-badge" data-toc-badge="tantangan7h">Tuntas</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 10 BAB UTAMA ==================== -->
+
+  <!-- BAB 01 -->
+  <section id="bab1" class="chapter-section" data-chapter-title="Bab 01: Masa Lalu Itu Catatan, Bukan Vonis">
+    <div class="col-sage chap-header">
+      <span class="pill-tag">BAB 01</span>
+      <h2 class="chap-title">Masa Lalu Itu Catatan, Bukan Vonis</h2>
+      <p class="chap-quote">Hidupmu hari ini dibentuk oleh makna yang kamu pilih sekarang, bukan semata oleh apa yang pernah terjadi kemarin.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman memutus rantai Luka dan Gagal Masa Lalu dan menunjuk papan Makna Baru Hari Ini">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#E8F3EC"/>
+        <!-- Left subtle archive zone -->
+        <rect x="26" y="42" width="166" height="222" rx="18" fill="#FDF7E2" opacity="0.72"/>
+        <text x="109" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Hanya Catatan</text>
+        <line x1="109" y1="104" x2="109" y2="162" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="44" y="176" width="130" height="66" rx="14" fill="#FDE8DC"/>
+        <text x="109" y="205" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3412">Luka &amp; Gagal</text>
+        <text x="109" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#7C2D12">Masa Lalu</text>
+
+        <!-- Broken chain -->
+        <ellipse cx="196" cy="212" rx="13" ry="7.5" fill="none" stroke="#374151" stroke-width="3"/>
+        <ellipse cx="218" cy="212" rx="13" ry="7.5" fill="none" stroke="#374151" stroke-width="3"/>
+        <line x1="234" y1="200" x2="246" y2="188" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+        <line x1="236" y1="224" x2="248" y2="232" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+        <text x="234" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2410C">TERPUTUS!</text>
+
+        <!-- Stickman -->
+        <circle cx="294" cy="128" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4.2"/>
+        <circle cx="286" cy="124" r="3" fill="#111111"/><circle cx="302" cy="124" r="3" fill="#111111"/>
+        <path d="M 285 135 Q 294 143 303 135" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <line x1="294" y1="152" x2="294" y2="212" stroke="#111111" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 294 172 L 266 196" stroke="#111111" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 294 172 L 354 156" stroke="#111111" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 294 212 L 274 264" stroke="#111111" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M 294 212 L 314 264" stroke="#111111" stroke-width="4.2" stroke-linecap="round"/>
+
+        <!-- Board: MAKNA BARU HARI INI -->
+        <line x1="398" y1="224" x2="386" y2="264" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="484" y1="224" x2="496" y2="264" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="358" y="68" width="166" height="156" rx="18" fill="#EBF4FB" stroke="#93C5FD" stroke-width="2.5"/>
+        <text x="441" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">MAKNA BARU</text>
+        <text x="441" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#111111">HARI INI</text>
+        <line x1="406" y1="156" x2="474" y2="156" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="462,146 476,156 462,166" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="441" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">Aku memilih langkahku</text>
+
+        <!-- Ground line -->
+        <line x1="26" y1="266" x2="534" y2="266" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Masa lalu boleh tetap ada di rak arsip sebagai pelajaran, tetapi pena untuk menulis halaman hari ini ada di tanganmu.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Kita sering mendengar kalimat, <em>&ldquo;Wajar aku jadi penakut, dulu aku pernah dipermalukan di depan kelas.&rdquo;</em> Pikiran ini terasa sangat masuk akal karena kita terbiasa melihat hidup dari sebab-akibat: kejadian di masa lalu dianggap otomatis menentukan siapa kita hari ini.</p>
+      <p>Namun <strong>Alfred Adler (1931)</strong> menawarkan sudut pandang yang lebih melegakan, disebut <strong>teleologi</strong> atau cara pandang tujuan. Menurut Adler, bukan pengalamannya sendiri yang menentukan hidup kita, melainkan <em>makna</em> yang kita tempelkan pada pengalaman itu hari ini. Saat kita bilang &ldquo;aku tidak bisa berubah karena masa laluku&rdquo;, terkadang kita sedang memakai masa lalu sebagai alasan aman agar tidak perlu mengambil risiko hari ini.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Pola Lama: Terkunci Masa Lalu</span>
+        <div class="compare-cell">&ldquo;Aku dulu sering ditolak, jadi lebih baik aku nggak usah mencoba lagi.&rdquo;</div>
+        <div class="compare-cell">Menyalahkan peristiwa kemarin sebagai vonis permanen atas karakter diri.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Cara Pandang Baru: Fokus Tujuan Hari Ini</span>
+        <div class="compare-cell">&ldquo;Penolakan dulu memang perih, tapi hari ini aku memilih belajar pelan-pelan.&rdquo;</div>
+        <div class="compare-cell">Melihat peristiwa kemarin sebagai catatan pengalaman, bukan penentu masa depan.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab1" data-chap-label="Bab 01" data-affirm="Pena untuk menulis halaman hari ini sepenuhnya ada di tanganmu." data-prompt="Ruang Curhat Bab 01: Cerita masa lalu apa yang selama ini paling sering menghambatmu, dan makna baru apa yang ingin kamu berikan hari ini?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 01</span>
+          <p class="zone-lead">Luangkan satu menit untuk jujur pada dirimu sebelum melangkah ke bab berikutnya.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat teringat luka atau kegagalan lama, reaksi otomatis apa yang paling sering muncul?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Langsung mundur karena takut terulang" aria-pressed="false">Langsung mundur karena takut terulang</button>
+          <button type="button" class="quick-btn" data-val="Masih ragu, tapi mulai berani mencoba pelan" aria-pressed="false">Masih ragu, tapi mulai berani mencoba pelan</button>
+          <button type="button" class="quick-btn" data-val="Melihatnya sebagai catatan belajar hari ini" aria-pressed="false">Melihatnya sebagai catatan belajar hari ini</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat &amp; Langkah Kecil</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku menyadari minimal satu &ldquo;alasan lama&rdquo; yang sering kupakai untuk menunda mencoba hal baru.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku mau berhenti mengulang kalimat &ldquo;aku memang dari dulu begini&rdquo; selama 24 jam ke depan.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="2"/>
+          <span>Aku memilih satu langkah mikro hari ini yang mendekatkanku pada versi diri yang lebih tenang.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab1">Ruang Curhat Bab 01: Cerita masa lalu apa yang selama ini paling sering menghambatmu, dan makna baru apa yang ingin kamu berikan hari ini?</label>
+        <textarea id="ta_bab1" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 01?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 01">
+      <a href="#pengantar" class="nav-btn">← Pengantar</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab2" class="nav-btn">Bab 2 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 02 -->
+  <section id="bab2" class="chapter-section" data-chapter-title="Bab 02: Capeknya Jadi Aktor di Hidup Sendiri">
+    <div class="col-peach chap-header">
+      <span class="pill-tag">BAB 02</span>
+      <h2 class="chap-title">Capeknya Jadi Aktor di Hidup Sendiri</h2>
+      <p class="chap-quote">Terlalu sibuk menjaga citra agar semua orang senang diam-diam membuatmu asing dengan dirimu sendiri.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman berkeringat di bawah sorot panggung dikelilingi topeng Selalu Setuju, Selalu Ramah, Selalu Sempurna sementara kursi Diri Asli menunggu">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Stage curtain left & spotlight -->
+        <rect x="24" y="34" width="112" height="226" rx="14" fill="#FDF0E7"/>
+        <text x="64" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2410C">PANGGUNG</text>
+        <polygon points="280,28 158,260 402,260" fill="#FDF7E2"/>
+
+        <!-- Top 3 smiling masks -->
+        <circle cx="176" cy="96" r="24" fill="#EBF4FB"/>
+        <circle cx="169" cy="92" r="2.6" fill="#111111"/><circle cx="183" cy="92" r="2.6" fill="#111111"/>
+        <path d="M 168 102 Q 176 109 184 102" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="128" y="128" width="96" height="26" rx="13" fill="#EBF4FB"/>
+        <text x="176" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Selalu Setuju</text>
+
+        <circle cx="280" cy="64" r="24" fill="#E8F3EC"/>
+        <circle cx="273" cy="60" r="2.6" fill="#111111"/><circle cx="287" cy="60" r="2.6" fill="#111111"/>
+        <path d="M 272 70 Q 280 77 288 70" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="232" y="96" width="96" height="26" rx="13" fill="#E8F3EC"/>
+        <text x="280" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Selalu Ramah</text>
+
+        <circle cx="384" cy="96" r="24" fill="#F3EEFA"/>
+        <circle cx="377" cy="92" r="2.6" fill="#111111"/><circle cx="391" cy="92" r="2.6" fill="#111111"/>
+        <path d="M 376 102 Q 384 109 392 102" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="330" y="128" width="108" height="26" rx="13" fill="#F3EEFA"/>
+        <text x="384" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Selalu Sempurna</text>
+
+        <!-- Sweating stickman in center -->
+        <circle cx="280" cy="160" r="22" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <line x1="270" y1="156" x2="277" y2="156" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="283" y1="156" x2="290" y2="156" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 272 169 Q 280 163 288 169" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Sweat drop -->
+        <path d="M 310 144 Q 316 154 310 158 Q 304 154 310 144 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1.5"/>
+
+        <line x1="280" y1="182" x2="280" y2="226" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 280 198 L 246 184 L 234 166" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 280 198 L 314 184 L 326 166" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 280 226 L 262 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 280 226 L 298 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Empty chair: Diri Asli (Menunggu) -->
+        <text x="480" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Diri Asli</text>
+        <text x="480" y="198" text-anchor="middle" font-size="10.5" fill="#6B7280">(Menunggu)</text>
+        <polyline points="452,196 452,260" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+        <polyline points="452,226 502,226 502,260" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Floor -->
+        <line x1="24" y1="262" x2="536" y2="262" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Memakai banyak topeng memang membuat suasana sekilas aman, tapi perlahan menghabiskan ruang bagi dirimu sendiri.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Menjadi <em>people pleaser</em> sering terlihat seperti sifat yang baik hati. Kita mengiyakan ajakan nongkrong padahal badan sudah remuk, menerima tambahan pekerjaan padahal meja sendiri masih penuh, atau mengedit unggahan berkali-kali hanya karena takut dinilai kurang keren.</p>
+      <p>Lama-kelamaan, ada rasa sesak yang aneh: kita sudah berusaha sangat keras menyenangkan orang lain, tapi justru sering merasa kesepian dan diam-diam kesal. Mengapa? Karena saat kita terus bermain peran sesuai naskah orang lain, yang mereka sukai sebenarnya hanyalah topeng kita—bukan diri kita yang sesungguhnya.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Tanda Sedang Jadi Aktor</span>
+        <div class="compare-cell">Langsung menjawab &ldquo;iya, gampang kok&rdquo; sebelum sempat mengecek energi sendiri.</div>
+        <div class="compare-cell">Meminta maaf berlebihan untuk hal kecil yang bahkan bukan kesalahanmu.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Tanda Mulai Jujur ke Diri Sendiri</span>
+        <div class="compare-cell">Berani jeda sebentar: &ldquo;Aku cek jadwalku dulu ya, nanti aku kabari.&rdquo;</div>
+        <div class="compare-cell">Mengucapkan terima kasih atau menjelaskan batas dengan tenang dan sopan.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab2" data-chap-label="Bab 02" data-affirm="Melepas satu topeng hari ini memberi ruang bernapas yang luas bagi dirimu sendiri." data-prompt="Ruang Curhat Bab 02: Topeng apa yang paling bikin kamu capek akhir-akhir ini, dan di situasi mana kamu ingin mulai menurunkannya?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK ENERGI, CEKLIS &amp; RUANG CURHAT BAB 02</span>
+          <p class="zone-lead">Pilih kondisi yang paling menggambarkan minggu ini, lalu tulis curhatanmu.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat Energi Minggu Ini: Seberapa sering kamu bilang &ldquo;iya&rdquo; padahal hatimu ingin bilang &ldquo;tidak&rdquo;? (Pilih satu angka)</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="1 - Jarang sekali" aria-pressed="false">1 — Jarang sekali</button>
+          <button type="button" class="quick-btn" data-val="2 - Sesekali" aria-pressed="false">2 — Sesekali</button>
+          <button type="button" class="quick-btn" data-val="3 - Cukup sering" aria-pressed="false">3 — Cukup sering</button>
+          <button type="button" class="quick-btn" data-val="4 - Hampir tiap hari" aria-pressed="false">4 — Hampir tiap hari</button>
+          <button type="button" class="quick-btn" data-val="5 - Setiap saat" aria-pressed="false">5 — Setiap saat</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Melepas Topeng</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku mengambil jeda 5 detik sebelum mengiyakan permintaan baru hari ini.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku mengganti ucapan maaf yang berlebihan dengan ucapan terima kasih atau penjelasan tenang.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab2">Ruang Curhat Bab 02: Topeng apa yang paling bikin kamu capek akhir-akhir ini, dan di situasi mana kamu ingin mulai menurunkannya?</label>
+        <textarea id="ta_bab2" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 02?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 02">
+      <a href="#bab1" class="nav-btn">← Bab 1</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab3" class="nav-btn">Bab 3 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 03 -->
+  <section id="bab3" class="chapter-section" data-chapter-title="Bab 03: Menaruh Koper yang Bukan Milikmu">
+    <div class="col-sky chap-header">
+      <span class="pill-tag">BAB 03</span>
+      <h2 class="chap-title">Menaruh Koper yang Bukan Milikmu</h2>
+      <p class="chap-quote">Sebagian besar stres hubungan muncul saat kita ikut memanggul koper tanggung jawab milik orang lain.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman memisahkan batas tugas: Sikap dan Pilihanku di sisi Tugas Saya vs Reaksi dan Opini Mereka di sisi Tugas Mereka">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left panel: TUGAS SAYA -->
+        <rect x="30" y="34" width="236" height="238" rx="18" fill="#E8F3EC"/>
+        <text x="148" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">TUGAS SAYA</text>
+
+        <!-- Right panel: TUGAS MEREKA -->
+        <rect x="294" y="34" width="236" height="238" rx="18" fill="#FDF0E7"/>
+        <text x="412" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">TUGAS MEREKA</text>
+        <text x="412" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412">Bukan kendaliku</text>
+
+        <!-- Center Boundary Pill + Dashed Line -->
+        <line x1="280" y1="24" x2="280" y2="294" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <rect x="224" y="24" width="112" height="28" rx="12" fill="#EBF4FB"/>
+        <text x="280" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">BATAS TUGAS</text>
+
+        <!-- Left stickman (happy) -->
+        <circle cx="152" cy="126" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 142 122 Q 146 117 150 122" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 154 122 Q 158 117 162 122" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 144 133 Q 152 140 160 133" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="152" y1="150" x2="152" y2="210" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 152 168 L 122 186" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 152 168 L 194 176 L 214 162" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 152 210 L 132 256" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 152 210 L 172 256" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Left Suitcase: Sikap & Pilihanku -->
+        <path d="M 86 202 L 86 190 L 116 190 L 116 202" fill="none" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="52" y="202" width="98" height="48" rx="10" fill="#FFFFFF"/>
+        <text x="101" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Sikap &amp;</text>
+        <text x="101" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Pilihanku</text>
+
+        <!-- Right stickman (neutral) -->
+        <circle cx="446" cy="136" r="21" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/>
+        <circle cx="439" cy="132" r="2.6" fill="#111111"/><circle cx="453" cy="132" r="2.6" fill="#111111"/>
+        <line x1="439" y1="143" x2="453" y2="143" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="446" y1="157" x2="446" y2="212" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 446 174 L 424 198" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 446 174 L 468 198" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 446 212 L 430 256" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 446 212 L 462 256" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+
+        <!-- Right Suitcase: Reaksi & Opini Mereka -->
+        <path d="M 338 202 L 338 190 L 368 190 L 368 202" fill="none" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="304" y="202" width="104" height="48" rx="10" fill="#FFFFFF"/>
+        <text x="356" y="223" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Reaksi &amp;</text>
+        <text x="356" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C2410C">Opini Mereka</text>
+
+        <!-- Ground -->
+        <line x1="36" y1="258" x2="524" y2="258" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Pemisahan tugas bukan berarti tidak peduli—melainkan tahu mana bagian yang bisa kamu lakukan dan mana yang harus dilepas.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Salah satu konsep paling terkenal dari <strong>Berani Tidak Disukai (2018)</strong> adalah <strong>pemisahan tugas</strong>. Cara mengeceknya sangat sederhana: tanyakan, <em>&ldquo;Siapa yang pada akhirnya menerima dampak langsung dari pilihan ini?&rdquo;</em></p>
+      <p>Bersikap ramah, bekerja dengan jujur, dan menyampaikan pendapat dengan sopan adalah <strong>tugasmu</strong>. Namun apakah orang lain akhirnya menyukaimu, tersinggung, atau setuju denganmu—itu sepenuhnya <strong>tugas mereka</strong>. Kamu bisa menuntun kuda ke tepi sungai, tapi kamu tidak bisa memaksanya minum. Saat kamu mencoba mengendalikan pikiran orang lain, bebanmu otomatis menjadi dua kali lipat lebih berat.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Tugas Orang Lain (Taruh Kembali)</span>
+        <div class="compare-cell">Apakah rekan kerja menyukai idemu atau tidak.</div>
+        <div class="compare-cell">Apakah teman kecewa saat kamu menolak ajakan secara sopan.</div>
+        <div class="compare-cell">Bagaimana orang asing mengomentari pilihan hidupmu.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Tugasmu Sendiri (Fokuskan di Sini)</span>
+        <div class="compare-cell">Menyiapkan dan mempresentasikan idemu sebaik mungkin.</div>
+        <div class="compare-cell">Menyampaikan batas waktu dan energimu dengan jujur tanpa kasar.</div>
+        <div class="compare-cell">Memilih jalan yang selaras dengan nilai dan tanggung jawabmu.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab3" data-chap-label="Bab 03" data-affirm="Menaruh kembali koper yang bukan milikmu membuat langkahmu terasa jauh lebih ringan." data-prompt="Ruang Curhat Bab 03: Koper milik siapa yang masih kamu jinjing sampai hari ini, dan kalimat lembut apa yang ingin kamu ucapkan saat menaruhnya kembali?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 03</span>
+          <p class="zone-lead">Latih batas tugas yang sehat lewat refleksi singkat di bawah ini.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat ada orang terlihat kecewa dengan keputusan sehatmu, apa yang paling sering terjadi?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Langsung merasa bersalah & tarik keputusan" aria-pressed="false">Langsung merasa bersalah &amp; tarik keputusan</button>
+          <button type="button" class="quick-btn" data-val="Cemas memikirkan isi kepalanya seharian" aria-pressed="false">Cemas memikirkan isi kepalanya seharian</button>
+          <button type="button" class="quick-btn" data-val="Tetap sopan sambil sadar itu tugas mereka" aria-pressed="false">Tetap sopan sambil sadar itu tugas mereka</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Latihan Pemisahan Tugas</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Saat cemas memikirkan reaksi seseorang, aku berhenti sejenak dan bertanya: &ldquo;Ini tugasku atau tugas mereka?&rdquo;</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku berhenti ikut campur memaksakan orang lain berubah sesuai standarku.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="2"/>
+          <span>Aku merawat energiku hanya untuk hal-hal yang memang ada dalam kendaliku.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab3">Ruang Curhat Bab 03: Koper milik siapa yang masih kamu jinjing sampai hari ini, dan kalimat lembut apa yang ingin kamu ucapkan saat menaruhnya kembali?</label>
+        <textarea id="ta_bab3" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 03?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 03">
+      <a href="#bab2" class="nav-btn">← Bab 2</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab4" class="nav-btn">Bab 4 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 04 -->
+  <section id="bab4" class="chapter-section" data-chapter-title="Bab 04: Jebakan Halus Bernama Haus Pujian">
+    <div class="col-lavender chap-header">
+      <span class="pill-tag">BAB 04</span>
+      <h2 class="chap-title">Jebakan Halus Bernama Haus Pujian</h2>
+      <p class="chap-quote">Mengejar pujian dan takut dikritik adalah dua sisi dari koin yang sama: keduanya membuat kendali hidupmu dipegang orang lain.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman labil digantung tali Pujian dan Likes lalu memutus tali sehingga berdiri stabil Cukup dari Dalam Diri">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left circle zone -->
+        <circle cx="144" cy="146" r="96" fill="#FDF0E7"/>
+        <rect x="52" y="28" width="84" height="32" rx="16" fill="#FDE8DC"/>
+        <text x="94" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412">Pujian ★</text>
+        <rect x="150" y="28" width="84" height="32" rx="16" fill="#FDE8DC"/>
+        <text x="192" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412">Likes ♥</text>
+
+        <!-- Strings pulling left stickman -->
+        <line x1="100" y1="60" x2="112" y2="146" stroke="#60A5FA" stroke-width="2"/>
+        <line x1="188" y1="60" x2="176" y2="146" stroke="#60A5FA" stroke-width="2"/>
+
+        <!-- Unstable stickman on seesaw -->
+        <circle cx="144" cy="108" r="20" fill="#FFFFFF" stroke="#111111" stroke-width="3.6"/>
+        <circle cx="137" cy="104" r="3" fill="#111111"/><circle cx="151" cy="104" r="3" fill="#111111"/>
+        <circle cx="144" cy="115" r="3" fill="none" stroke="#111111" stroke-width="2.4"/>
+        <line x1="144" y1="128" x2="144" y2="182" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 144 146 L 112 144" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 144 146 L 176 144" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 144 182 L 128 214" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 144 182 L 160 220" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+
+        <!-- Seesaw -->
+        <line x1="88" y1="212" x2="200" y2="226" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="144,220 128,248 160,248" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <rect x="44" y="256" width="204" height="28" rx="14" fill="#FCEAE8"/>
+        <text x="146" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">Labil: Naik-Turun Ikut Komentar</text>
+
+        <!-- Blue arrow in center -->
+        <line x1="256" y1="146" x2="296" y2="146" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="286,136 298,146 286,156" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right circle zone -->
+        <circle cx="424" cy="146" r="96" fill="#EBF4FB"/>
+        <line x1="398" y1="54" x2="398" y2="86" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="450" y1="54" x2="450" y2="86" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="424" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">✕ Tali Diputus</text>
+
+        <!-- Grounded happy stickman -->
+        <circle cx="424" cy="116" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 413 112 Q 417 107 421 112" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 427 112 Q 431 107 435 112" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 416 123 Q 424 130 432 123" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="424" y1="140" x2="424" y2="198" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 424 158 L 392 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 424 158 L 456 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 424 198 L 402 246" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 424 198 L 446 246" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <line x1="358" y1="248" x2="490" y2="248" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="342" y="256" width="166" height="28" rx="14" fill="#E8F3EC"/>
+        <text x="425" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Cukup dari Dalam Diri</text>
+      </svg>
+      <p class="illus-caption">Begitu tali ketergantungan pada pujian dilepas, pijakanmu terasa jauh lebih stabil meski suasana luar berubah.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Dipuji memang terasa manis. Masalahnya muncul ketika pujian berubah dari &ldquo;bonus yang menyenangkan&rdquo; menjadi &ldquo;bensin utama&rdquo; untuk bergerak. Jika kamu hanya berbuat baik supaya dilihat hebat, atau hanya berkarya jika yakin akan mendapat banyak tepuk tangan, diam-diam kamu sedang menyerahkan tombol bahagiamu ke tangan orang lain.</p>
+      <p>Dalam psikologi Adler, kebutuhan akan pengakuan sering mendorong kita melakukan hal yang benar dengan motivasi yang melelahkan. Begitu tidak ada yang memuji—atau ada satu komentar sinis saja—seluruh semangat langsung runtuh. Kita berhak menghargai usaha sendiri tanpa harus menunggu stempel persetujuan dari luar.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Bergerak Karena Haus Pujian</span>
+        <div class="compare-cell">Sering mengecek notifikasi atau respons orang setelah melakukan kebaikan.</div>
+        <div class="compare-cell">Mudah kecewa berat jika usaha tidak mendapat ucapan terima kasih.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Bergerak Karena Nilai Pribadi</span>
+        <div class="compare-cell">Merasa lega setelah melakukan hal benar, entah ada yang melihat atau tidak.</div>
+        <div class="compare-cell">Apresiasi orang lain diterima dengan hangat, tapi bukan syarat untuk terus jalan.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab4" data-chap-label="Bab 04" data-affirm="Mengapresiasi usahamu sendiri adalah langkah nyata merebut kembali kendali tombol bahagiamu." data-prompt="Ruang Curhat Bab 04: Usaha kecil apa yang sudah kamu lakukan minggu ini, yang layak kamu apresiasi sendiri meski belum ada yang memujinya?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, LATIHAN &amp; RUANG CURHAT BAB 04</span>
+          <p class="zone-lead">Pujian itu bonus, bukan bahan bakar utama. Cek kondisimu minggu ini.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Ketika usahamu belum direspons atau dipuji siapa pun, bagaimana rasanya?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Langsung down & merasa tidak dihargai" aria-pressed="false">Langsung down &amp; merasa tidak dihargai</button>
+          <button type="button" class="quick-btn" data-val="Agak sepi, tapi coba menguatkan diri" aria-pressed="false">Agak sepi, tapi coba menguatkan diri</button>
+          <button type="button" class="quick-btn" data-val="Tetap lega karena sesuai nilai pribadiku" aria-pressed="false">Tetap lega karena sesuai nilai pribadiku</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Latihan Pengakuan Mandiri</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Hari ini aku melakukan satu hal baik tanpa menceritakannya ke media sosial atau siapa pun.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku menuliskan satu apresiasi jujur untuk usahaku sendiri sebelum tidur nanti.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab4">Ruang Curhat Bab 04: Usaha kecil apa yang sudah kamu lakukan minggu ini, yang layak kamu apresiasi sendiri meski belum ada yang memujinya?</label>
+        <textarea id="ta_bab4" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 04?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 04">
+      <a href="#bab3" class="nav-btn">← Bab 3</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab5" class="nav-btn">Bab 5 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 05 -->
+  <section id="bab5" class="chapter-section" data-chapter-title="Bab 05: Turun dari Tangga, Duduk Sama Rata">
+    <div class="col-cream chap-header">
+      <span class="pill-tag">BAB 05</span>
+      <h2 class="chap-title">Turun dari Tangga, Duduk Sama Rata</h2>
+      <p class="chap-quote">Kita tidak perlu merasa lebih hebat dari siapa pun, dan tidak perlu pula merasa lebih rendah dari siapa pun.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi perbandingan Hubungan Vertikal memanjat tangga dibanding Hubungan Horizontal duduk setara di meja yang sama">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left panel: Hubungan Vertikal -->
+        <rect x="26" y="30" width="184" height="258" rx="18" fill="#FDF0E7"/>
+        <text x="118" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">HUBUNGAN VERTIKAL</text>
+        <text x="118" y="80" text-anchor="middle" font-size="11" fill="#7C2D12">(Sibuk Membandingkan)</text>
+
+        <!-- Ladder -->
+        <line x1="94" y1="104" x2="94" y2="270" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="152" y1="104" x2="152" y2="270" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="94" y1="132" x2="152" y2="132" stroke="#111111" stroke-width="2.8"/>
+        <line x1="94" y1="166" x2="152" y2="166" stroke="#111111" stroke-width="2.8"/>
+        <line x1="94" y1="200" x2="152" y2="200" stroke="#111111" stroke-width="2.8"/>
+        <line x1="94" y1="234" x2="152" y2="234" stroke="#111111" stroke-width="2.8"/>
+
+        <!-- Top figure -->
+        <circle cx="123" cy="112" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.6"/>
+        <text x="180" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Merasa</text>
+        <text x="180" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">di atas</text>
+
+        <!-- Dashed red arrow -->
+        <line x1="123" y1="142" x2="88" y2="230" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="5 5"/>
+
+        <!-- Bottom figure -->
+        <text x="58" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A3412">Minder</text>
+        <circle cx="58" cy="236" r="12" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/>
+        <line x1="58" y1="248" x2="58" y2="266" stroke="#111111" stroke-width="2.4"/>
+
+        <!-- Right panel: Hubungan Horizontal -->
+        <rect x="226" y="30" width="308" height="258" rx="18" fill="#E8F3EC"/>
+        <text x="380" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">HUBUNGAN HORIZONTAL</text>
+        <text x="380" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Berbeda, Tapi Sama-Sama Setara</text>
+
+        <!-- Bubble -->
+        <rect x="314" y="96" width="132" height="32" rx="16" fill="#FFFFFF"/>
+        <text x="380" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Terima kasih ya!</text>
+
+        <!-- Left seated stickman -->
+        <circle cx="294" cy="144" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="3.2"/>
+        <circle cx="288" cy="140" r="2.4" fill="#111111"/><circle cx="300" cy="140" r="2.4" fill="#111111"/>
+        <path d="M 287 149 Q 294 155 301 149" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+        <polyline points="264,196 264,254" fill="none" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <polyline points="264,224 298,224 298,254" fill="none" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="294" y1="163" x2="294" y2="218" stroke="#111111" stroke-width="3.4"/>
+        <line x1="294" y1="184" x2="328" y2="196" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+        <polyline points="294,218 320,218 320,254" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+
+        <!-- Table & cups -->
+        <line x1="330" y1="202" x2="430" y2="202" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="380" y1="202" x2="380" y2="254" stroke="#111111" stroke-width="3.2"/>
+        <rect x="348" y="188" width="16" height="14" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+        <rect x="396" y="188" width="16" height="14" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+
+        <!-- Right seated stickman -->
+        <circle cx="466" cy="144" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="3.2"/>
+        <circle cx="460" cy="140" r="2.4" fill="#111111"/><circle cx="472" cy="140" r="2.4" fill="#111111"/>
+        <path d="M 459 149 Q 466 155 473 149" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+        <polyline points="496,196 496,254" fill="none" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <polyline points="496,224 462,224 462,254" fill="none" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="466" y1="163" x2="466" y2="218" stroke="#111111" stroke-width="3.4"/>
+        <line x1="466" y1="184" x2="432" y2="196" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+        <polyline points="466,218 440,218 440,254" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+
+        <!-- Ground -->
+        <line x1="256" y1="256" x2="504" y2="256" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Saat kita berhenti memanjat tangga gengsi, obrolan berubah dari ajang pembuktian menjadi ruang saling menghargai.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Tanpa sadar, kita sering menaruh semua orang di sebuah tangga tak kasatmata. Saat bertemu yang lebih sukses, kita otomatis mengecil dan merasa kurang layak. Saat bertemu yang menurut kita di bawah, kita diam-diam menilai atau merasa perlu menasihati dari atas. Inilah <strong>hubungan vertikal</strong>—hubungan yang selalu melelahkan karena isinya kompetisi.</p>
+      <p>Adler mengajak kita turun dari tangga dan membangun <strong>hubungan horizontal</strong>: <em>sama tetapi tidak seragam</em> <strong>(Kishimi &amp; Koga, 2018)</strong>. Setiap orang punya peran, usia, dan keahlian berbeda, tetapi nilai kemanusiaannya setara. Caranya? Ganti bahasa menghakimi (<em>&ldquo;Wah, kamu pintar banget buat ukuran pemula&rdquo;</em>) dengan bahasa terima kasih dan dukungan sejajar (<em>&ldquo;Terima kasih sudah membantu, bagian ini jadi jauh lebih cepat selesai&rdquo;</em>).</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Kalimat Vertikal (Menilai dari Atas/Bawah)</span>
+        <div class="compare-cell">&ldquo;Hebat juga kamu akhirnya bisa ngerjain itu.&rdquo;</div>
+        <div class="compare-cell">&ldquo;Aku nggak ada apa-apanya dibanding pencapaian dia.&rdquo;</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Kalimat Horizontal (Setara &amp; Menguatkan)</span>
+        <div class="compare-cell">&ldquo;Terima kasih ya sudah bantu bereskan, aku sangat terbantu.&rdquo;</div>
+        <div class="compare-cell">&ldquo;Keren perjalanan dia, dan aku juga sedang bertumbuh di jalurku.&rdquo;</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab5" data-chap-label="Bab 05" data-affirm="Duduk sama rata dengan orang lain membebaskanmu dari lelahnya berkompetisi setiap saat." data-prompt="Ruang Curhat Bab 05: Dalam situasi apa kamu paling sering merasa &ldquo;lebih rendah&rdquo; atau &ldquo;harus terlihat lebih hebat&rdquo; dari orang lain?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 05</span>
+          <p class="zone-lead">Amati caramu memosisikan diri saat berinteraksi dengan orang lain.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat melihat orang lain jauh lebih unggul di bidang tertentu, apa yang muncul di kepalamu?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Otomatis minder & merasa kurang" aria-pressed="false">Otomatis minder &amp; merasa kurang</button>
+          <button type="button" class="quick-btn" data-val="Ingin membuktikan aku juga bisa lebih" aria-pressed="false">Ingin membuktikan aku juga bisa lebih</button>
+          <button type="button" class="quick-btn" data-val="Ikut senang sambil tetap di jalurku" aria-pressed="false">Ikut senang sambil tetap di jalurku</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Relasi Setara</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku mengucapkan &ldquo;terima kasih&rdquo; yang tulus kepada minimal satu orang hari ini (bukan sekadar basa-basi).</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Saat muncul rasa iri di media sosial, aku menarik napas dan mengingat bahwa jalanku memang berbeda.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab5">Ruang Curhat Bab 05: Dalam situasi apa kamu paling sering merasa &ldquo;lebih rendah&rdquo; atau &ldquo;harus terlihat lebih hebat&rdquo; dari orang lain?</label>
+        <textarea id="ta_bab5" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 05?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 05">
+      <a href="#bab4" class="nav-btn">← Bab 4</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab6" class="nav-btn">Bab 6 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 06 -->
+  <section id="bab6" class="chapter-section" data-chapter-title="Bab 06: Harga Tiket Bernama &ldquo;Tidak Disukai&rdquo;">
+    <div class="col-sage chap-header">
+      <span class="pill-tag">BAB 06</span>
+      <h2 class="chap-title">Harga Tiket Bernama &ldquo;Tidak Disukai&rdquo;</h2>
+      <p class="chap-quote">Tidak ada yang benar-benar ingin dibenci, tetapi berani tidak disukai adalah harga wajar dari kebebasan menjadi diri sendiri.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman melewati Gerbang Kebebasan sambil memegang Harga Tiket Tidak Disukai sementara dua orang berkomentar di belakang">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Speech bubbles left -->
+        <rect x="44" y="64" width="112" height="32" rx="16" fill="#FCEAE8"/>
+        <text x="100" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Kok gitu sih?</text>
+
+        <rect x="122" y="110" width="116" height="32" rx="16" fill="#F3EEFA"/>
+        <text x="180" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Nggak cocok ah</text>
+
+        <!-- Two small gray stickmen -->
+        <circle cx="88" cy="148" r="17" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8"/>
+        <line x1="88" y1="165" x2="88" y2="216" stroke="#64748B" stroke-width="2.8"/>
+        <line x1="88" y1="184" x2="66" y2="206" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="88" y1="184" x2="110" y2="206" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="88" y1="216" x2="72" y2="262" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="88" y1="216" x2="104" y2="262" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+
+        <circle cx="176" cy="164" r="17" fill="#FFFFFF" stroke="#64748B" stroke-width="2.8"/>
+        <line x1="176" y1="181" x2="176" y2="226" stroke="#64748B" stroke-width="2.8"/>
+        <line x1="176" y1="198" x2="156" y2="218" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="176" y1="198" x2="196" y2="218" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="176" y1="226" x2="162" y2="262" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="176" y1="226" x2="190" y2="262" stroke="#64748B" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- Gate background -->
+        <ellipse cx="394" cy="182" rx="116" ry="80" fill="#EBF4FB"/>
+        <line x1="296" y1="68" x2="296" y2="262" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="278" y="34" width="168" height="36" rx="14" fill="#DBEAFE"/>
+        <text x="362" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">GERBANG KEBEBASAN</text>
+
+        <!-- Happy stickman -->
+        <circle cx="356" cy="134" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 345 130 Q 349 125 353 130" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 359 130 Q 363 125 367 130" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 348 141 Q 356 148 364 141" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="356" y1="158" x2="356" y2="216" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 356 176 L 326 200" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 356 176 L 408 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 356 216 L 334 262" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 356 216 L 378 262" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Ticket -->
+        <rect x="408" y="152" width="122" height="62" rx="12" fill="#FDF7E2"/>
+        <line x1="422" y1="152" x2="422" y2="214" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="474" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">HARGA TIKET:</text>
+        <text x="474" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#111111">Tidak Disukai</text>
+
+        <!-- Ground -->
+        <line x1="28" y1="264" x2="532" y2="264" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Adanya orang yang tidak cocok dengan pilihanmu bukanlah tanda kamu gagal, melainkan bukti kamu sedang hidup dengan jujur.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Mari luruskan satu salah paham besar: berani tidak disukai <strong>bukan</strong> berarti sengaja jadi menyebalkan, kasar, atau mencari musuh. Kamu tetap bersikap baik, sopan, dan bertanggung jawab. Bedanya, kamu mulai menerima kenyataan bahwa sebaik apa pun kamu, akan selalu ada sebagian kecil orang yang tetap tidak cocok denganmu.</p>
+      <p>Bayangkan kamu membuka kedai kopi dengan rasa terenak sekalipun—tetap akan ada orang yang tidak suka kopi dan lebih memilih teh. Apakah itu berarti kopimu gagal? Tentu tidak. Begitu pula hidupmu. Kebebasan untuk memilih jalanmu sendiri selalu satu paket dengan harga tiket bernama &ldquo;mungkin ada yang tidak menyukainya&rdquo;.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Takut Tidak Disukai</span>
+        <div class="compare-cell">Menghapus prinsip diri sendiri demi menghindari tatapan tidak setuju.</div>
+        <div class="compare-cell">Menganggap satu orang yang tak cocok sebagai bukti bahwa kita gagal total.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Berani Tidak Disukai (Sehat)</span>
+        <div class="compare-cell">Tetap bersikap sopan sambil teguh menjaga prinsip yang diyakini.</div>
+        <div class="compare-cell">Sadar bahwa ketidakcocokan adalah hal wajar di antara manusia yang beragam.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab6" data-chap-label="Bab 06" data-affirm="Keberanianmu tetap jujur pada nilai hidupmu adalah bukti kamu mulai merdeka." data-prompt="Ruang Curhat Bab 06: Keputusan sehat apa yang selama ini kamu tunda hanya karena takut ada satu atau dua orang yang kecewa?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 06</span>
+          <p class="zone-lead">Berdamai dengan ketidakcocokan yang sehat memberi ruang gerak yang jauh lebih lega.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat tahu ada orang yang tidak sepakat dengan pilihanmu, apa respons paling sering muncul?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Panik & langsung mengubah pendirian" aria-pressed="false">Panik &amp; langsung mengubah pendirian</button>
+          <button type="button" class="quick-btn" data-val="Defensif atau terus memikirkannya" aria-pressed="false">Defensif atau terus memikirkannya</button>
+          <button type="button" class="quick-btn" data-val="Tetap tenang & hormati perbedaan" aria-pressed="false">Tetap tenang &amp; hormati perbedaan</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Keberanian Kecil</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku mengingat bahwa tidak semua orang harus paham pilihan hidupku agar pilihan itu sah.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Saat ada yang tidak setuju denganku, aku tetap mendengarkan tanpa langsung panik atau defensif.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab6">Ruang Curhat Bab 06: Keputusan sehat apa yang selama ini kamu tunda hanya karena takut ada satu atau dua orang yang kecewa?</label>
+        <textarea id="ta_bab6" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 06?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 06">
+      <a href="#bab5" class="nav-btn">← Bab 5</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab7" class="nav-btn">Bab 7 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 07 -->
+  <section id="bab7" class="chapter-section" data-chapter-title="Bab 07: Berani Jadi Orang Biasa Saja">
+    <div class="col-peach chap-header">
+      <span class="pill-tag">BAB 07</span>
+      <h2 class="chap-title">Berani Jadi Orang Biasa Saja</h2>
+      <p class="chap-quote">Melepas tekanan untuk selalu terlihat spesial justru membuka pintu menuju ketenangan yang selama ini kamu cari.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman meninggalkan beban Harus Spesial dan Sempurna menuju ruang lega Biasa Saja Itu Lega sambil memegang kopi hangat">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left crown + heavy box -->
+        <polyline points="82,92 90,62 110,82 126,62 142,82 162,62 170,92 82,92" fill="none" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="52" y="104" width="144" height="148" rx="18" fill="#FDF0E7"/>
+        <text x="124" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">HARUS</text>
+        <text x="124" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">SPESIAL &amp;</text>
+        <text x="124" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">SEMPURNA</text>
+        <text x="124" y="218" text-anchor="middle" font-size="11.5" fill="#7C2D12">(Sempit &amp; Lelah)</text>
+
+        <!-- Dashed green curved arrow -->
+        <path d="M 206 132 Q 254 134 268 188" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <polyline points="258,180 269,191 276,177" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right wide calm zone -->
+        <ellipse cx="394" cy="182" rx="134" ry="82" fill="#E8F3EC"/>
+        <circle cx="496" cy="70" r="24" fill="#FDF7E2"/>
+        <rect x="298" y="42" width="144" height="34" rx="17" fill="#E2F1E7"/>
+        <text x="370" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Biasa Saja Itu Lega</text>
+
+        <!-- Happy stickman with warm mug -->
+        <circle cx="348" cy="136" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 337 132 Q 341 127 345 132" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 351 132 Q 355 127 359 132" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 340 143 Q 348 150 356 143" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="348" y1="160" x2="348" y2="216" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 348 178 L 318 202" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 348 178 L 392 178" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 348 216 L 328 262" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 348 216 L 368 262" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Mug -->
+        <rect x="394" y="168" width="22" height="24" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <path d="M 416 174 Q 424 180 416 186" fill="none" stroke="#111111" stroke-width="2.2"/>
+        <path d="M 405 156 Q 400 148 406 140" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Small plant pot -->
+        <polygon points="444,226 488,226 480,262 452,262" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+        <line x1="466" y1="226" x2="466" y2="198" stroke="#16A34A" stroke-width="2.5"/>
+        <ellipse cx="452" cy="200" rx="14" ry="8" fill="#BBF7D0" stroke="#16A34A" stroke-width="2"/>
+        <ellipse cx="480" cy="200" rx="14" ry="8" fill="#BBF7D0" stroke="#16A34A" stroke-width="2"/>
+
+        <!-- Ground -->
+        <line x1="28" y1="264" x2="532" y2="264" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Menjadi orang biasa bukan berarti menyerah—melainkan berhenti memaksa diri tampil sempurna setiap detik.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Di era media sosial, menjadi &ldquo;biasa saja&rdquo; sering terdengar seperti kegagalan. Kita merasa harus selalu produktif, punya pencapaian besar sebelum usia tertentu, dan tampil mengagumkan di mata orang lain. Akibatnya, ketika hidup sedang datar atau biasa-biasa saja, kita langsung merasa tertinggal.</p>
+      <p>Padahal, menurut <strong>Adler (1927)</strong>, dorongan berlebihan untuk selalu terlihat spesial sering berakar dari rasa tidak aman. <strong>Keberanian untuk menjadi biasa</strong> justru membuat hati kita lapang: kita bisa tetap berusaha sungguh-sungguh, menikmati hari-hari sederhana, dan tetap merasa utuh tanpa harus mengalahkan siapa pun.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Tekanan Harus Selalu Spesial</span>
+        <div class="compare-cell">Gelisah kalau hari ini tidak punya pencapaian besar untuk dipamerkan.</div>
+        <div class="compare-cell">Takut gagal karena merasa satu kesalahan menghancurkan seluruh harga diri.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Lega Menjadi Orang Biasa</span>
+        <div class="compare-cell">Bisa menikmati hal kecil: kopi hangat, kerjaan beres, dan tidur cukup.</div>
+        <div class="compare-cell">Melihat kesalahan sebagai bagian wajar dari proses belajar manusia.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab7" data-chap-label="Bab 07" data-affirm="Mengizinkan dirimu menjadi manusia biasa membuat hari-hari sederhana terasa jauh lebih berharga." data-prompt="Ruang Curhat Bab 07: Standar kesempurnaan apa yang ingin kamu turunkan sedikit hari ini supaya napasmu terasa lebih lega?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 07</span>
+          <p class="zone-lead">Lepaskan tuntutan tampil sempurna, mulai syukuri hari biasa.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat harimu berjalan datar dan biasa-biasa saja tanpa pencapaian besar, apa yang kamu rasakan?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Merasa tertinggal & kurang produktif" aria-pressed="false">Merasa tertinggal &amp; kurang produktif</button>
+          <button type="button" class="quick-btn" data-val="Agak gelisah, tapi coba tenang" aria-pressed="false">Agak gelisah, tapi coba tenang</button>
+          <button type="button" class="quick-btn" data-val="Lega menikmati hal-hal sederhana" aria-pressed="false">Lega menikmati hal-hal sederhana</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Hari Biasa yang Berharga</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku mengizinkan diriku beristirahat hari ini tanpa merasa bersalah.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku menemukan minimal dua momen biasa hari ini yang ternyata patut disyukuri.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab7">Ruang Curhat Bab 07: Standar kesempurnaan apa yang ingin kamu turunkan sedikit hari ini supaya napasmu terasa lebih lega?</label>
+        <textarea id="ta_bab7" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 07?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 07">
+      <a href="#bab6" class="nav-btn">← Bab 6</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab8" class="nav-btn">Bab 8 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 08 -->
+  <section id="bab8" class="chapter-section" data-chapter-title="Bab 08: Dari Minta Diperhatikan ke Memberi Arti">
+    <div class="col-sky chap-header">
+      <span class="pill-tag">BAB 08</span>
+      <h2 class="chap-title">Dari Minta Diperhatikan ke Memberi Arti</h2>
+      <p class="chap-quote">Rasa percaya diri yang paling kokoh tidak datang dari &ldquo;apa kata mereka tentangku&rdquo;, melainkan dari &ldquo;hal kecil apa yang bisa kuberi hari ini&rdquo;.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman berpindah dari sikap menadah perhatian Apa kata mereka tentangku ke berbagi bintang kontribusi Hal kecil apa yang bisa kuberi hari ini">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left bubble & circle -->
+        <rect x="64" y="34" width="136" height="50" rx="16" fill="#F3EEFA"/>
+        <text x="132" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">&ldquo;Apa kata mereka</text>
+        <text x="132" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7E22CE">tentangku?&rdquo;</text>
+
+        <circle cx="132" cy="176" r="78" fill="#F3EEFA"/>
+        <!-- Sad stickman holding empty bowl -->
+        <circle cx="116" cy="144" r="22" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <circle cx="109" cy="140" r="2.8" fill="#111111"/><circle cx="123" cy="140" r="2.8" fill="#111111"/>
+        <path d="M 109 152 Q 116 147 123 152" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="116" y1="166" x2="116" y2="218" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 116 184 L 88 206" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 116 184 L 160 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 152 184 Q 170 202 188 184 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/>
+        <path d="M 116 218 L 96 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 116 218 L 136 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Green arrow -->
+        <line x1="226" y1="164" x2="270" y2="164" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+        <polyline points="260,154 272,164 260,174" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right bubble & warm circle -->
+        <rect x="314" y="34" width="186" height="50" rx="16" fill="#E8F3EC"/>
+        <text x="407" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">&ldquo;Hal kecil apa yang bisa</text>
+        <text x="407" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">kuberi hari ini?&rdquo;</text>
+
+        <ellipse cx="408" cy="178" rx="116" ry="78" fill="#FDF7E2"/>
+
+        <!-- Left sharing stickman -->
+        <circle cx="346" cy="144" r="22" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 336 140 Q 340 135 344 140" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 348 140 Q 352 135 356 140" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 339 150 Q 346 156 353 150" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="346" y1="166" x2="346" y2="218" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 346 184 L 318 206" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 346 184 L 392 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 346 218 L 328 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 346 218 L 364 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Right receiving stickman -->
+        <circle cx="470" cy="144" r="22" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 460 140 Q 464 135 468 140" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 472 140 Q 476 135 480 140" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 463 150 Q 470 156 477 150" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="470" y1="166" x2="470" y2="218" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 470 184 L 424 184" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 470 184 L 498 206" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 470 218 L 452 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 470 218 L 488 260" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Shared glowing star -->
+        <circle cx="408" cy="184" r="19" fill="#FDE68A" stroke="#D97706" stroke-width="2.4"/>
+        <polygon points="408,171 412,180 421,184 412,188 408,197 404,188 395,184 404,180" fill="#F59E0B"/>
+
+        <!-- Ground -->
+        <line x1="36" y1="262" x2="524" y2="262" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p class="illus-caption">Saat perhatian dialihkan dari &ldquo;apakah aku terlihat bagus?&rdquo; ke &ldquo;apakah aku bisa membantu?&rdquo;, rasa berharga tumbuh secara alami.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Semakin keras kita memikirkan <em>&ldquo;bagaimana orang lain menilaiku?&rdquo;</em>, biasanya kita justru semakin cemas dan kaku. Adler menyebut pola ini sebagai keterikatan berlebihan pada diri sendiri. Obatnya ternyata sederhana namun kuat: geser fokus ke <strong>kontribusi (Adler, 1931)</strong>.</p>
+      <p>Kontribusi tidak harus muluk-muluk seperti mengubah dunia. Mendengarkan cerita teman tanpa menyela, merapikan meja bersama, berbagi catatan belajar, atau membalas pesan dengan hangat sudah termasuk memberi arti. Saat kamu merasa berguna—sekecil apa pun itu—hatimu perlahan yakin: <em>&ldquo;Aku berharga, bahkan tanpa harus berteriak minta diperhatikan.&rdquo;</em></p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Fokus Minta Diperhatikan</span>
+        <div class="compare-cell">Masuk ruangan sambil gugup: &ldquo;Mereka bakal suka aku nggak ya?&rdquo;</div>
+        <div class="compare-cell">Menilai harga diri dari jumlah pujian yang diterima hari ini.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Fokus Memberi Arti</span>
+        <div class="compare-cell">Masuk ruangan sambil santai: &ldquo;Aku bisa bikin suasana lebih hangat dengan apa ya?&rdquo;</div>
+        <div class="compare-cell">Merasakan harga diri dari manfaat kecil yang dibagikan dengan tulus.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab8" data-chap-label="Bab 08" data-affirm="Kontribusi tulus sekecil apa pun menumbuhkan rasa berharga yang tidak gampang goyah." data-prompt="Ruang Curhat Bab 08: Kebaikan atau kontribusi kecil apa yang paling mudah dan paling menyenangkan untuk kamu lakukan minggu ini?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 08</span>
+          <p class="zone-lead">Alihkan lampu sorot dari dirimu sendiri ke hal kecil yang bisa kamu bagikan.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat masuk ke ruangan atau obrolan baru, pikiranmu lebih sering mengarah ke mana?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Khawatir bagaimana mereka menilaiku" aria-pressed="false">Khawatir bagaimana mereka menilaiku</button>
+          <button type="button" class="quick-btn" data-val="Campur antara gugup & ingin ramah" aria-pressed="false">Campur antara gugup &amp; ingin ramah</button>
+          <button type="button" class="quick-btn" data-val="Fokus bikin suasana nyaman & berguna" aria-pressed="false">Fokus bikin suasana nyaman &amp; berguna</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Kontribusi Mikro Hari Ini</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Aku mendengarkan satu orang hari ini dengan penuh perhatian tanpa buru-buru memotong.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku melakukan satu bantuan sederhana yang meringankan hari orang di sekitarku.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab8">Ruang Curhat Bab 08: Kebaikan atau kontribusi kecil apa yang paling mudah dan paling menyenangkan untuk kamu lakukan minggu ini?</label>
+        <textarea id="ta_bab8" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 08?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 08">
+      <a href="#bab7" class="nav-btn">← Bab 7</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab9" class="nav-btn">Bab 9 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 09 -->
+  <section id="bab9" class="chapter-section" data-chapter-title="Bab 09: Kamu Bukan Pusat Semesta (dan Itu Melegakan)">
+    <div class="col-lavender chap-header">
+      <span class="pill-tag">BAB 09</span>
+      <h2 class="chap-title">Kamu Bukan Pusat Semesta (dan Itu Melegakan)</h2>
+      <p class="chap-quote">Kabar baik untuk hati yang mudah cemas: orang lain jauh lebih sibuk memikirkan urusan mereka sendiri daripada mengamati salahmu.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi perbandingan Di Kepalamu merasa disorot kaca pembesar vs Kenyataannya orang lain sibuk memikirkan makan, deadline, dan ngantuk">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Left panel: DI KEPALAMU -->
+        <rect x="26" y="30" width="206" height="258" rx="18" fill="#FDF0E7"/>
+        <text x="129" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">DI KEPALAMU:</text>
+
+        <circle cx="122" cy="146" r="56" fill="#FFFFFF" stroke="#C2410C" stroke-width="3.5"/>
+        <line x1="162" y1="186" x2="196" y2="220" stroke="#C2410C" stroke-width="6.5" stroke-linecap="round"/>
+
+        <circle cx="122" cy="128" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+        <circle cx="117" cy="126" r="2.2" fill="#111111"/><circle cx="127" cy="126" r="2.2" fill="#111111"/>
+        <line x1="118" y1="134" x2="126" y2="134" stroke="#111111" stroke-width="2.2"/>
+        <line x1="122" y1="142" x2="122" y2="170" stroke="#111111" stroke-width="3"/>
+        <line x1="122" y1="152" x2="108" y2="168" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <line x1="122" y1="152" x2="136" y2="168" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <line x1="122" y1="170" x2="112" y2="194" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <line x1="122" y1="170" x2="132" y2="194" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+
+        <text x="129" y="256" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">&ldquo;Semua orang lihat salahku!&rdquo;</text>
+
+        <!-- Right panel: KENYATAANNYA -->
+        <rect x="248" y="30" width="286" height="258" rx="18" fill="#EBF4FB"/>
+        <text x="391" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">KENYATAANNYA:</text>
+
+        <!-- 3 thought bubbles -->
+        <rect x="260" y="82" width="90" height="28" rx="14" fill="#FFFFFF"/>
+        <text x="305" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Makan apa ya?</text>
+
+        <rect x="358" y="82" width="76" height="28" rx="14" fill="#FFFFFF"/>
+        <text x="396" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Deadline!</text>
+
+        <rect x="442" y="82" width="80" height="28" rx="14" fill="#FFFFFF"/>
+        <text x="482" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Ngantuk...</text>
+
+        <!-- 3 stickmen -->
+        <g stroke="#475569" stroke-width="2.6" fill="none" stroke-linecap="round">
+          <circle cx="304" cy="144" r="15" fill="#FFFFFF"/>
+          <line x1="304" y1="159" x2="304" y2="198"/>
+          <line x1="304" y1="170" x2="290" y2="188"/>
+          <line x1="304" y1="170" x2="318" y2="188"/>
+          <line x1="304" y1="198" x2="294" y2="230"/>
+          <line x1="304" y1="198" x2="314" y2="230"/>
+
+          <circle cx="394" cy="144" r="15" fill="#FFFFFF"/>
+          <line x1="394" y1="159" x2="394" y2="198"/>
+          <line x1="394" y1="170" x2="380" y2="188"/>
+          <line x1="394" y1="170" x2="408" y2="188"/>
+          <line x1="394" y1="198" x2="384" y2="230"/>
+          <line x1="394" y1="198" x2="404" y2="230"/>
+
+          <circle cx="480" cy="144" r="15" fill="#FFFFFF"/>
+          <line x1="480" y1="159" x2="480" y2="198"/>
+          <line x1="480" y1="170" x2="466" y2="188"/>
+          <line x1="480" y1="170" x2="494" y2="188"/>
+          <line x1="480" y1="198" x2="470" y2="230"/>
+          <line x1="480" y1="198" x2="490" y2="230"/>
+        </g>
+
+        <rect x="278" y="244" width="226" height="30" rx="15" fill="#DFF3E4"/>
+        <text x="391" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Oh, mereka juga sibuk sendiri—lega!</text>
+      </svg>
+      <p class="illus-caption">Menyadari bahwa kita hanyalah bagian kecil dari komunitas besar justru meruntuhkan rasa malu yang berlebihan.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Pernah salah ucap sedikit saat rapat, lalu memikirkannya semalaman sambil membayangkan semua orang masih membicarakannya? Tenang, hampir semua orang pernah merasakan efek lampu sorot ini. Kita sering merasa sedang berdiri di tengah panggung besar yang diamati puluhan pasang mata.</p>
+      <p>Kenyataannya, sepuluh menit setelah rapat selesai, rekan-rekanmu kemungkinan besar sudah sibuk memikirkan macet di jalan, menu makan malam, atau pekerjaan mereka sendiri. Kamu bukan pusat semesta—kamu adalah bagian dari komunitas besar yang saling terhubung <strong>(Kishimi &amp; Koga, 2018)</strong>. Menyadari hal ini bukan mengecilkan dirimu, melainkan membebaskanmu dari penjara rasa diawasi.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Merasa Jadi Pusat Sorotan</span>
+        <div class="compare-cell">Salah kecil terasa seperti aib besar yang akan diingat orang bertahun-tahun.</div>
+        <div class="compare-cell">Gampang curiga bahwa ekspresi datar orang lain pasti karena marah padamu.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Sadar Sebagai Bagian Komunitas</span>
+        <div class="compare-cell">Salah kecil ditertawakan pelan, diperbaiki, lalu lanjut melangkah.</div>
+        <div class="compare-cell">Berani berprasangka baik: mungkin dia hanya sedang lelah atau banyak pikiran.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab9" data-chap-label="Bab 09" data-affirm="Mengizinkan dirimu memaafkan momen canggung lama membebaskanmu dari penjara rasa diawasi." data-prompt="Ruang Curhat Bab 09: Momen canggung atau salah kecil apa yang masih sering bikin kamu kepikiran, yang sebenarnya sudah waktunya kamu maafkan hari ini?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 09</span>
+          <p class="zone-lead">Matikan lampu sorot imajiner di kepalamu dan bernapas lebih lega.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Saat melakukan kesalahan kecil di depan orang lain, berapa lama kamu biasanya kepikiran?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Berhari-hari sampai susah tidur" aria-pressed="false">Berhari-hari sampai susah tidur</button>
+          <button type="button" class="quick-btn" data-val="Seharian kepikiran, besoknya reda" aria-pressed="false">Seharian kepikiran, besoknya reda</button>
+          <button type="button" class="quick-btn" data-val="Perbaiki sebentar lalu lanjut lagi" aria-pressed="false">Perbaiki sebentar lalu lanjut lagi</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Meredakan Cemas Berlebihan</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Saat malu mengingat kesalahan lama, aku bertanya: &ldquo;Apakah aku sendiri ingat kesalahan memalukan temanku tahun lalu?&rdquo;</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku berhenti menebak-nebak isi kepala orang lain tanpa bukti yang jelas.</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab9">Ruang Curhat Bab 09: Momen canggung atau salah kecil apa yang masih sering bikin kamu kepikiran, yang sebenarnya sudah waktunya kamu maafkan hari ini?</label>
+        <textarea id="ta_bab9" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 09?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 09">
+      <a href="#bab8" class="nav-btn">← Bab 8</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#bab10" class="nav-btn">Bab 10 →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- BAB 10 -->
+  <section id="bab10" class="chapter-section" data-chapter-title="Bab 10: Menari di Detik Ini, Bukan Menunggu Finis">
+    <div class="col-cream chap-header">
+      <span class="pill-tag">BAB 10</span>
+      <h2 class="chap-title">Menari di Detik Ini, Bukan Menunggu Finis</h2>
+      <p class="chap-quote">Hidup bukanlah garis lurus menuju satu puncak jauh di sana—hidup adalah rangkaian titik &ldquo;di sini dan saat ini&rdquo; yang layak dinikmati.</p>
+    </div>
+
+    <div class="illus-card">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi stickman menari gembira di bawah sorot Di Sini dan Saat Ini tanpa menunda bahagia hingga garis finis">
+        <rect x="0" y="0" width="560" height="320" rx="24" fill="#FFFFFF"/>
+        <!-- Top dashed finish line -->
+        <text x="148" y="48" text-anchor="middle" font-size="11" font-style="italic" fill="#64748B">&ldquo;Nanti kalau sudah sukses baru bahagia...&rdquo;</text>
+        <line x1="36" y1="64" x2="480" y2="64" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 6"/>
+        <line x1="484" y1="30" x2="484" y2="66" stroke="#94A3B8" stroke-width="2.4"/>
+        <polygon points="484,30 512,40 484,50" fill="#EBF4FB" stroke="#94A3B8" stroke-width="1.8"/>
+
+        <!-- Spotlight cone -->
+        <polygon points="280,82 148,266 412,266" fill="#FDF7E2"/>
+        <ellipse cx="280" cy="264" rx="146" ry="20" fill="#DFF3E4"/>
+
+        <!-- Music notes -->
+        <path d="M 196 142 L 196 116 L 210 112 L 210 136" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="192" cy="144" r="5" fill="#1D4ED8"/>
+        <path d="M 356 138 L 356 112 L 370 108 L 370 132" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="352" cy="140" r="5" fill="#1D4ED8"/>
+
+        <!-- Dancing happy stickman -->
+        <circle cx="280" cy="128" r="24" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+        <path d="M 269 124 Q 273 119 277 124" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 283 124 Q 287 119 291 124" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 272 135 Q 280 142 288 135" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="280" y1="152" x2="280" y2="206" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 280 172 L 244 156 L 234 136" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 280 172 L 316 156 L 326 136" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 280 206 L 254 252" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 280 206 L 310 248" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Labels -->
+        <text x="130" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">Nikmati prosesnya</text>
+        <text x="430" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C2410C">Hadir sepenuhnya</text>
+        <text x="280" y="269" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">DI SINI &amp; SAAT INI</text>
+      </svg>
+      <p class="illus-caption">Seperti tarian yang indahnya ada di setiap langkah—bukan sekadar saat musik berhenti—hidup terasa utuh saat kamu hadir hari ini.</p>
+    </div>
+
+    <div class="prose-block">
+      <p>Kita sering menunda tenang dengan kalimat &ldquo;nanti&rdquo;: <em>&ldquo;Nanti kalau gajiku naik, aku baru santai,&rdquo;</em> atau <em>&ldquo;Nanti kalau semua orang sudah mengakui karyaku, baru aku percaya diri.&rdquo;</em> Masalahnya, begitu satu garis finis tercapai, pikiran kita akan segera menggambar garis finis baru yang lebih jauh.</p>
+      <p>Dalam <strong>Berani Tidak Disukai (2018)</strong>, hidup diumpamakan bukan seperti mendaki gunung yang hanya sah jika sampai puncak, melainkan seperti <strong>menari</strong>. Saat menari, tujuannya bukan segera tiba di sudut ruangan—melainkan menikmati gerak di detik ini. Berikan cahaya paling terangmu pada momen &ldquo;di sini dan saat ini&rdquo;. Saat kamu hadir penuh di hari ini, kecemasan tentang masa lalu dan masa depan pelan-pelan kehilangan suaranya.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col col-peach">
+        <span class="pill-tag">Hidup Menunggu Garis Finis</span>
+        <div class="compare-cell">Menjadikan hari ini sekadar &ldquo;latihan&rdquo; yang melelahkan demi masa depan.</div>
+        <div class="compare-cell">Merasa baru layak bahagia kalau target besar sudah tercapai semua.</div>
+      </div>
+      <div class="compare-col col-sage">
+        <span class="pill-tag">Hidup Menari di Detik Ini</span>
+        <div class="compare-cell">Menjalani langkah hari ini dengan utuh sambil tetap punya arah ke depan.</div>
+        <div class="compare-cell">Merasa cukup hari ini, lalu bertumbuh dari rasa cukup—bukan rasa kurang.</div>
+      </div>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="bab10" data-chap-label="Bab 10" data-affirm="Selamat! Kamu telah menuntaskan sepuluh bab perjalanan pulang dari ruang tunggu validasi." data-prompt="Ruang Curhat Bab 10: Satu hal sederhana apa yang ingin kamu nikmati sepenuhnya hari ini tanpa menunggu segala sesuatunya sempurna dulu?">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">CEK CEPAT, CEKLIS &amp; RUANG CURHAT BAB 10</span>
+          <p class="zone-lead">Hadir sepenuhnya di detik ini tanpa menunda rasa cukup.</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Cek Cepat: Akhir-akhir ini kata &ldquo;nanti&rdquo; paling sering muncul dalam bentuk apa di kepalamu?</div>
+        <div class="quick-options">
+          <button type="button" class="quick-btn" data-val="Nanti baru tenang kalau target tercapai" aria-pressed="false">Nanti baru tenang kalau target tercapai</button>
+          <button type="button" class="quick-btn" data-val="Kadang hadir, kadang masih terburu-buru" aria-pressed="false">Kadang hadir, kadang masih terburu-buru</button>
+          <button type="button" class="quick-btn" data-val="Mulai menikmati langkah hari ini" aria-pressed="false">Mulai menikmati langkah hari ini</button>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">Ceklis Hadir Sepenuhnya</div>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="0"/>
+          <span>Hari ini aku menikmati satu aktivitas sederhana (makan, jalan pagi, atau ngobrol) tanpa membuka layar ponsel.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="check-input" data-idx="1"/>
+          <span>Aku mengingatkan diri sendiri: &ldquo;Detik ini sudah cukup untuk mulai merasa tenang.&rdquo;</span>
+        </label>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_bab10">Ruang Curhat Bab 10: Satu hal sederhana apa yang ingin kamu nikmati sepenuhnya hari ini tanpa menunggu segala sesuatunya sempurna dulu?</label>
+        <textarea id="ta_bab10" class="curhat-area" placeholder="Klik di sini lalu langsung ketik refleksimu..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Jawaban</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Bab Ini</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Tandai Selesai</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan semua ceklis dan curhatan di Bab 10?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <nav class="chap-nav" aria-label="Navigasi Bab 10">
+      <a href="#bab9" class="nav-btn">← Bab 9</a>
+      <a href="#daftar-isi" class="nav-btn nav-btn-center">↑ Daftar Isi</a>
+      <a href="#tantangan7h" class="nav-btn">Tantangan 7 Hari →</a>
+    </nav>
+
+    <div class="mini-footer">Follow TikTok &amp; YouTube @imambercerita</div>
+  </section>
+
+  <!-- ==================== BONUS LATIHAN PRAKTIS & PENUTUP ==================== -->
+  <section id="tantangan7h" class="chapter-section">
+    <div class="col-mint chap-header">
+      <span class="pill-tag">BONUS LATIHAN PRAKTIS</span>
+      <h2 class="chap-title">Tantangan Santai 7 Hari: Pulang ke Diri Sendiri</h2>
+      <p class="chap-quote">Membaca saja hanya mengubah wawasan; praktik kecil setiap harilah yang perlahan mengubah rasa di dada. Gunakan pelacak di bawah ini selama tujuh hari ke depan. Centang kotak status dan tuliskan catatan singkat tentang perasaanmu setelah melakukannya.</p>
+    </div>
+
+    <div class="interactive-zone col-sky" data-chapter="tantangan7h" data-chap-label="Tantangan 7 Hari" data-affirm="Selamat! Kamu udah membuktikan kalau ketenangan dan keberanian bisa dilatih lewat langkah kecil tiap hari." data-prompt="Surat Singkat untuk Diri Sendiri Setelah 7 Hari:">
+      <div class="zone-head">
+        <div>
+          <span class="pill-tag">TABEL PELACAK TANTANGAN 7 HARI</span>
+          <p class="zone-lead">Centang kotak selesai dan isi Catatan Rasaku setiap kali misi harian tuntas!</p>
+        </div>
+        <span class="autosave-pill" data-autosave>Siap diisi</span>
+      </div>
+
+      <div class="form-card">
+        <div class="form-label">7 Misi Kecil Harian &amp; Catatan Rasaku</div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="0"/>
+            <span><strong>Hari 1:</strong> Jeda 5 detik sebelum menjawab &ldquo;iya&rdquo; pada satu permintaan orang lain.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="0" placeholder="Catatan Rasaku Hari 1..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="1"/>
+            <span><strong>Hari 2:</strong> Tulis satu hal yang bikin cemas, lalu pisahkan: mana tugasku dan mana tugas mereka.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="1" placeholder="Catatan Rasaku Hari 2..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="2"/>
+            <span><strong>Hari 3:</strong> Lakukan satu kebaikan kecil tanpa menceritakannya ke siapa pun.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="2" placeholder="Catatan Rasaku Hari 3..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="3"/>
+            <span><strong>Hari 4:</strong> Ucapkan &ldquo;terima kasih&rdquo; secara tulus kepada satu orang tanpa nada membandingkan.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="3" placeholder="Catatan Rasaku Hari 4..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="4"/>
+            <span><strong>Hari 5:</strong> Istirahat 20 menit tanpa merasa bersalah harus selalu terlihat produktif.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="4" placeholder="Catatan Rasaku Hari 5..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="5"/>
+            <span><strong>Hari 6:</strong> Sampaikan satu pendapat atau preferensi pribadimu dengan jujur dan sopan.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="5" placeholder="Catatan Rasaku Hari 6..."/>
+        </div>
+
+        <div class="day-tracker-row">
+          <label class="day-tracker-top check-row" style="background: transparent; padding: 0; margin-bottom: 10px;">
+            <input type="checkbox" class="check-input" data-idx="6"/>
+            <span><strong>Hari 7:</strong> Nikmati satu momen santai hari ini tanpa layar, lalu tulis satu ucapan terima kasih untuk dirimu sendiri.</span>
+          </label>
+          <input type="text" class="day-note-input" data-day-idx="6" placeholder="Catatan Rasaku Hari 7..."/>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <label class="form-label" for="ta_tantangan7h">Surat Singkat untuk Diri Sendiri Setelah 7 Hari:</label>
+        <textarea id="ta_tantangan7h" class="curhat-area" placeholder="Tulis surat singkat untuk dirimu sendiri setelah menjalani 7 hari latihan ini..."></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-primary btn-confirm-trigger">Konfirmasi &amp; Simpan Tantangan 7 Hari</button>
+        <button type="button" class="btn-soft btn-reset-trigger">Ulangi Tantangan</button>
+      </div>
+
+      <div class="confirm-panel confirm-save-panel" role="region" aria-live="polite">
+        <p class="confirm-summary-text"></p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-confirm-yes">Ya, Konfirmasi &amp; Simpan</button>
+          <button type="button" class="btn-cancel btn-confirm-cancel">Kembali Cek Lagi</button>
+        </div>
+      </div>
+
+      <div class="confirm-panel confirm-reset-panel danger-panel" role="region" aria-live="polite">
+        <p>Yakin mau mengosongkan ceklis, catatan rasa, dan surat singkat Tantangan 7 Hari?</p>
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-reset-yes">Ya, Kosongkan</button>
+          <button type="button" class="btn-cancel btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+
+      <div class="status-banner" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="card-block col-lavender">
+      <span class="pill-tag">DAFTAR BACAAN LANJUTAN &amp; REFERENSI</span>
+      <h3 class="sub-heading" style="margin-top: 0;">Sumber Gagasan Psikologi Individual</h3>
+      <ol class="refs-list">
+        <li>Kishimi, I., &amp; Koga, F. (2018). <em>The Courage to Be Disliked</em> (Edisi Bahasa Indonesia: <em>Berani Tidak Disukai</em>). Jakarta: Gramedia Pustaka Utama.</li>
+        <li>Adler, A. (1927). <em>Understanding Human Nature</em>. New York: Greenberg Publisher.</li>
+        <li>Adler, A. (1931). <em>What Life Could Mean to You</em>. Boston: Little, Brown and Company.</li>
+      </ol>
+    </div>
+
+    <div class="card-block col-sage">
+      <span class="pill-tag">CATATAN PENUTUP</span>
+      <p style="margin-bottom: 0;"><strong>Catatan Penutup — by Imam Nur Hidayat (imam bercerita):</strong> Kamu tidak harus langsung berani setiap hari. Cukup pulang sedikit demi sedikit ke dirimu sendiri, satu napas lega dalam satu waktu. Terima kasih sudah berjalan bersama di jurnal ini.</p>
+    </div>
+
+    <div class="card-block col-peach" style="text-align: center;">
+      <h3 style="font-size: 1.35rem; margin-bottom: 10px;">Terima kasih sudah berjalan bersama sampai halaman terakhir, <span class="reader-name">Teman</span>.</h3>
+      <p style="max-width: 560px; margin: 0 auto 18px auto;">Simpan semua refleksimu menjadi dokumen PDF kapan saja supaya bisa kamu buka ulang di hari-hari ketika pikiran mulai ramai mencari validasi.</p>
+      <div class="action-row" style="justify-content: center; margin-bottom: 20px;">
+        <button type="button" id="closing-pdf-btn" class="btn-primary">Simpan Hasil Refleksiku (PDF)</button>
+        <a href="#sampul" class="btn-soft">↑ Kembali ke Sampul</a>
+      </div>
+      <p style="font-weight: 700; margin-bottom: 4px;">by Imam Nur Hidayat (imam bercerita)</p>
+      <p style="font-size: 0.88rem; font-weight: 600; margin-bottom: 0;">Follow TikTok &amp; YouTube @imambercerita</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== MODAL PRATINJAU & EKSPOR REFLEKSI PDF ==================== -->
+<div id="pdf-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+  <div class="modal-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+      <span class="pill-tag" style="margin-bottom: 0; background-color: var(--col-sage);">RINGKASAN JURNAL PRIBADIMU</span>
+      <button type="button" id="close-pdf-modal" class="btn-soft" style="padding: 8px 14px;">Tutup</button>
+    </div>
+    <h2 id="pdf-modal-title" style="font-size: 1.45rem; margin-bottom: 8px;">Simpan Hasil Refleksi ke PDF</h2>
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">Di bawah ini adalah rangkuman seluruh Cek Cepat, Ceklis, Catatan Rasaku 7 Hari, dan Ruang Curhat yang sudah kamu isi. Klik tombol di bawah lalu pilih <strong>Simpan sebagai PDF (Save as PDF)</strong> di perangkatmu supaya semua catatanmu tersimpan permanen.</p>
+
+    <div class="action-row" style="margin-bottom: 20px;">
+      <button type="button" id="trigger-print-pdf" class="btn-primary">Cetak / Simpan sebagai PDF Sekarang</button>
+    </div>
+
+    <div id="modal-summary-list"></div>
+  </div>
+</div>
+
+<!-- ==================== LEMBAR CETAK PDF KHUSUS REFLEKSI ==================== -->
+<div id="print-reflection-sheet" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY_PREFIX = "prtv_html_v1_";
+  var KEY_NAME = KEY_PREFIX + "reader_name";
+  var KEY_THEME = KEY_PREFIX + "theme";
+  var KEY_SIZE = KEY_PREFIX + "size";
+
+  function safeGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function safeRemove(k) {
+    try { window.localStorage.removeItem(k); } catch (e) {}
+  }
+  function getJSON(k) {
+    var raw = safeGet(k);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function setJSON(k, obj) {
+    return safeSet(k, JSON.stringify(obj));
+  }
+  function formatTime() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function formatDate() {
+    var d = new Date();
+    var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    return d.getDate() + " " + bulan[d.getMonth()] + " " + d.getFullYear();
+  }
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // =========================================================================
+  // 1. SAPAAN NAMA PRIBADI
+  // =========================================================================
+  var nameForm = document.getElementById("name-form");
+  var nameInput = document.getElementById("reader-name-input");
+  var nameSavedMsg = document.getElementById("name-saved-msg");
+  var tbEditName = document.getElementById("tb-edit-name");
+
+  function applyReaderName(name) {
+    var clean = (name || "").trim();
+    var display = clean || "Teman";
+    var targets = document.querySelectorAll(".reader-name");
+    for (var i = 0; i < targets.length; i++) {
+      targets[i].textContent = clean || (i === 0 ? "Kamu" : "Teman");
+    }
+    var shortTargets = document.querySelectorAll(".reader-name-short");
+    for (var j = 0; j < shortTargets.length; j++) {
+      shortTargets[j].textContent = display.length > 14 ? display.slice(0, 14) + "..." : display;
+    }
+    if (nameInput && nameInput.value !== clean) {
+      nameInput.value = clean;
+    }
+  }
+
+  function initReaderName() {
+    var saved = safeGet(KEY_NAME) || "";
+    applyReaderName(saved);
+
+    if (nameForm) {
+      nameForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = (nameInput.value || "").trim();
+        safeSet(KEY_NAME, val);
+        applyReaderName(val);
+        nameSavedMsg.textContent = val
+          ? "Halo " + val + "! Namamu sudah tersimpan di buku jurnal ini."
+          : "Nama panggilan dikosongkan. Sapaan kembali ke mode santai.";
+        nameSavedMsg.classList.add("show");
+      });
+    }
+
+    if (tbEditName) {
+      tbEditName.addEventListener("click", function () {
+        var box = document.getElementById("personalisasi-box");
+        if (box) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(function () { if (nameInput) nameInput.focus(); }, 350);
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // 2. MENU DROPDOWN HEADER + PREFERENSI KENYAMANAN BACA
+  // =========================================================================
+  function closeAllDropdowns() {
+    var dds = document.querySelectorAll(".tb-dropdown.open");
+    for (var i = 0; i < dds.length; i++) {
+      dds[i].classList.remove("open");
+      var trig = dds[i].querySelector(".tb-dd-trigger");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function initHeaderDropdowns() {
+    var dds = document.querySelectorAll(".tb-dropdown");
+    for (var i = 0; i < dds.length; i++) {
+      (function (dd) {
+        var trig = dd.querySelector(".tb-dd-trigger");
+        if (!trig) return;
+        trig.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var wasOpen = dd.classList.contains("open");
+          closeAllDropdowns();
+          if (!wasOpen) {
+            dd.classList.add("open");
+            trig.setAttribute("aria-expanded", "true");
+          }
+        });
+      })(dds[i]);
+    }
+
+    var tocLinks = document.querySelectorAll(".tb-toc-link");
+    for (var j = 0; j < tocLinks.length; j++) {
+      tocLinks[j].addEventListener("click", function () {
+        closeAllDropdowns();
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".tb-dropdown")) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+      }
+    });
+  }
+
+  var THEME_LABELS = { putih: "Putih", krem: "Krem", malam: "Malam" };
+  var SIZE_LABELS = { normal: "A", besar: "A+", ekstra: "A++", super: "A+++" };
+
+  function applyTheme(theme) {
+    var valid = ["putih", "krem", "malam"];
+    var t = valid.indexOf(theme) >= 0 ? theme : "putih";
+    document.documentElement.setAttribute("data-theme", t);
+    safeSet(KEY_THEME, t);
+    var btns = document.querySelectorAll("[data-set-theme]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-theme") === t);
+    }
+    var lbl = document.getElementById("tb-theme-label");
+    if (lbl) lbl.textContent = THEME_LABELS[t] || "Putih";
+  }
+
+  function applySize(size) {
+    var valid = ["normal", "besar", "ekstra", "super"];
+    var s = valid.indexOf(size) >= 0 ? size : "normal";
+    document.documentElement.setAttribute("data-size", s);
+    safeSet(KEY_SIZE, s);
+    var btns = document.querySelectorAll("[data-set-size]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-set-size") === s);
+    }
+    var lbl = document.getElementById("tb-size-label");
+    if (lbl) lbl.textContent = SIZE_LABELS[s] || "A";
+  }
+
+  function initPreferences() {
+    initHeaderDropdowns();
+    applyTheme(safeGet(KEY_THEME) || "putih");
+    applySize(safeGet(KEY_SIZE) || "normal");
+
+    var tBtns = document.querySelectorAll("[data-set-theme]");
+    for (var i = 0; i < tBtns.length; i++) {
+      tBtns[i].addEventListener("click", function () {
+        applyTheme(this.getAttribute("data-set-theme"));
+        closeAllDropdowns();
+      });
+    }
+
+    var sBtns = document.querySelectorAll("[data-set-size]");
+    for (var j = 0; j < sBtns.length; j++) {
+      sBtns[j].addEventListener("click", function () {
+        applySize(this.getAttribute("data-set-size"));
+        closeAllDropdowns();
+      });
+    }
+  }
+
+  // =========================================================================
+  // 3. PROGRES DAFTAR ISI (HALAMAN & HEADER DROPDOWN)
+  // =========================================================================
+  function refreshProgressUI() {
+    var mainIds = ["bab1","bab2","bab3","bab4","bab5","bab6","bab7","bab8","bab9","bab10"];
+    var doneCount = 0;
+    for (var i = 0; i < mainIds.length; i++) {
+      var id = mainIds[i];
+      var st = getJSON(KEY_PREFIX + id);
+      var isDone = Boolean(st && st.confirmed);
+      if (isDone) doneCount++;
+      var badge = document.querySelector('[data-toc-badge="' + id + '"]');
+      if (badge) badge.classList.toggle("done", isDone);
+      var hBadge = document.querySelector('[data-header-toc-badge="' + id + '"]');
+      if (hBadge) hBadge.classList.toggle("done", isDone);
+    }
+
+    var st7 = getJSON(KEY_PREFIX + "tantangan7h");
+    var done7 = Boolean(st7 && st7.confirmed);
+    var badge7 = document.querySelector('[data-toc-badge="tantangan7h"]');
+    if (badge7) badge7.classList.toggle("done", done7);
+    var hBadge7 = document.querySelector('[data-header-toc-badge="tantangan7h"]');
+    if (hBadge7) hBadge7.classList.toggle("done", done7);
+
+    var tocText = document.getElementById("toc-progress-text");
+    if (tocText) tocText.textContent = doneCount + " dari 10 Bab Selesai";
+
+    var fill = document.getElementById("toc-progress-fill");
+    if (fill) fill.style.width = (doneCount * 10) + "%";
+
+    var tbProg = document.getElementById("tb-progress");
+    if (tbProg) tbProg.textContent = doneCount + "/10";
+
+    var tbSubProg = document.getElementById("tb-toc-subprog");
+    if (tbSubProg) tbSubProg.textContent = doneCount + "/10 Selesai";
+  }
+
+  // =========================================================================
+  // 4. FORM INTERAKTIF TIAP BAB (AUTO-SAVE + KONFIRMASI KHUSUS)
+  // =========================================================================
+  function initChapterZone(zone) {
+    var chapId = zone.getAttribute("data-chapter");
+    var chapLabel = zone.getAttribute("data-chap-label") || chapId;
+    var affirmText = zone.getAttribute("data-affirm") || "Terima kasih sudah jujur sama dirimu hari ini.";
+    var storageKey = KEY_PREFIX + chapId;
+
+    var quickBtns = zone.querySelectorAll(".quick-btn");
+    var checkboxes = zone.querySelectorAll(".check-input");
+    var dayNotes = zone.querySelectorAll(".day-note-input");
+    var textarea = zone.querySelector(".curhat-area");
+    var autosavePill = zone.querySelector("[data-autosave]");
+    var confirmTrigger = zone.querySelector(".btn-confirm-trigger");
+    var resetTrigger = zone.querySelector(".btn-reset-trigger");
+    var confirmPanel = zone.querySelector(".confirm-save-panel");
+    var confirmSummary = zone.querySelector(".confirm-summary-text");
+    var confirmYesBtn = zone.querySelector(".btn-confirm-yes");
+    var confirmCancelBtn = zone.querySelector(".btn-confirm-cancel");
+    var resetPanel = zone.querySelector(".confirm-reset-panel");
+    var resetYesBtn = zone.querySelector(".btn-reset-yes");
+    var resetCancelBtn = zone.querySelector(".btn-reset-cancel");
+    var statusBanner = zone.querySelector(".status-banner");
+
+    var state = getJSON(storageKey) || {
+      quick: "",
+      checks: [],
+      dayNotes: [],
+      note: "",
+      confirmed: false,
+      savedAt: ""
+    };
+
+    function syncRowHighlight(cb) {
+      var row = cb.closest(".day-tracker-row") || cb.closest(".check-row");
+      if (row) row.classList.toggle("checked-row", cb.checked);
+    }
+
+    function saveDraft(markConfirmed) {
+      var checks = [];
+      for (var i = 0; i < checkboxes.length; i++) {
+        checks.push(checkboxes[i].checked);
+      }
+      var notesArr = [];
+      for (var d = 0; d < dayNotes.length; d++) {
+        notesArr.push(dayNotes[d].value);
+      }
+      state.checks = checks;
+      state.dayNotes = notesArr;
+      state.note = textarea ? textarea.value : "";
+      if (markConfirmed === true) {
+        state.confirmed = true;
+        state.savedAt = formatTime();
+      }
+      setJSON(storageKey, state);
+      if (autosavePill) {
+        autosavePill.textContent = state.confirmed
+          ? "Terkonfirmasi " + (state.savedAt || "")
+          : "Tersimpan otomatis " + formatTime();
+      }
+      refreshProgressUI();
+    }
+
+    function hidePanels() {
+      if (confirmPanel) confirmPanel.classList.remove("show");
+      if (resetPanel) resetPanel.classList.remove("show");
+    }
+
+    function showConfirmedMessage() {
+      if (!statusBanner) return;
+      var reader = (safeGet(KEY_NAME) || "").trim();
+      var prefix = reader ? "Mantap, " + reader + "! " : "Mantap! ";
+      var timeStr = state.savedAt ? " (dikonfirmasi pukul " + state.savedAt + ")" : "";
+      statusBanner.textContent = prefix + chapLabel + " berhasil dikonfirmasi & disimpan" + timeStr + ". " + affirmText;
+      statusBanner.classList.add("show");
+    }
+
+    // Restore saved data
+    if (state.quick) {
+      for (var q = 0; q < quickBtns.length; q++) {
+        var match = quickBtns[q].getAttribute("data-val") === state.quick;
+        quickBtns[q].classList.toggle("selected", match);
+        quickBtns[q].setAttribute("aria-pressed", match ? "true" : "false");
+      }
+    }
+    for (var c = 0; c < checkboxes.length; c++) {
+      checkboxes[c].checked = Boolean(state.checks && state.checks[c]);
+      syncRowHighlight(checkboxes[c]);
+    }
+    for (var d = 0; d < dayNotes.length; d++) {
+      if (state.dayNotes && typeof state.dayNotes[d] === "string") {
+        dayNotes[d].value = state.dayNotes[d];
+      }
+    }
+    if (textarea && typeof state.note === "string") {
+      textarea.value = state.note;
+    }
+
+    var hasAnyDayNote = Boolean(state.dayNotes && state.dayNotes.some(function (n) { return n && n.trim(); }));
+    if (state.confirmed) {
+      showConfirmedMessage();
+      if (autosavePill) autosavePill.textContent = "Terkonfirmasi " + (state.savedAt || "");
+    } else if (state.quick || (state.note && state.note.trim()) || hasAnyDayNote || (state.checks && state.checks.some(Boolean))) {
+      if (autosavePill) autosavePill.textContent = "Draf tersimpan";
+    }
+
+    // Event listeners
+    for (var i = 0; i < quickBtns.length; i++) {
+      quickBtns[i].addEventListener("click", function () {
+        state.quick = this.getAttribute("data-val");
+        for (var j = 0; j < quickBtns.length; j++) {
+          var active = quickBtns[j] === this;
+          quickBtns[j].classList.toggle("selected", active);
+          quickBtns[j].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        hidePanels();
+        saveDraft(false);
+      });
+    }
+
+    for (var k = 0; k < checkboxes.length; k++) {
+      checkboxes[k].addEventListener("change", function () {
+        syncRowHighlight(this);
+        hidePanels();
+        saveDraft(false);
+      });
+    }
+
+    for (var dn = 0; dn < dayNotes.length; dn++) {
+      (function (inp) {
+        var dnTimer = null;
+        inp.addEventListener("input", function () {
+          clearTimeout(dnTimer);
+          dnTimer = setTimeout(function () { saveDraft(false); }, 350);
+        });
+        inp.addEventListener("blur", function () { saveDraft(false); });
+      })(dayNotes[dn]);
+    }
+
+    if (textarea) {
+      var timer = null;
+      textarea.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { saveDraft(false); }, 350);
+      });
+      textarea.addEventListener("blur", function () { saveDraft(false); });
+    }
+
+    // Step 1: Click Konfirmasi & Simpan
+    if (confirmTrigger) {
+      confirmTrigger.addEventListener("click", function () {
+        if (resetPanel) resetPanel.classList.remove("show");
+        saveDraft(false);
+        var checkedCount = 0;
+        for (var m = 0; m < checkboxes.length; m++) {
+          if (checkboxes[m].checked) checkedCount++;
+        }
+        var dayNotesCount = 0;
+        for (var dn2 = 0; dn2 < dayNotes.length; dn2++) {
+          if (dayNotes[dn2].value.trim().length > 0) dayNotesCount++;
+        }
+        var hasNote = textarea && textarea.value.trim().length > 0;
+        var hasQuick = Boolean(state.quick);
+
+        if (!hasQuick && checkedCount === 0 && dayNotesCount === 0 && !hasNote) {
+          confirmSummary.textContent = "Belum ada ceklis atau curhatan yang terisi di " + chapLabel + ". Tetap mau konfirmasi selesai baca bagian ini sekarang?";
+        } else {
+          var info = [];
+          if (quickBtns.length > 0) info.push("Cek Cepat: " + (hasQuick ? state.quick : "belum dipilih"));
+          info.push("Ceklis: " + checkedCount + " dari " + checkboxes.length);
+          if (dayNotes.length > 0) info.push("Catatan Harian: " + dayNotesCount + " dari " + dayNotes.length);
+          info.push((dayNotes.length > 0 ? "Surat Singkat: " : "Ruang Curhat: ") + (hasNote ? "sudah ditulis" : "masih kosong"));
+          confirmSummary.textContent = "Cek dulu ringkasan isianmu (" + info.join(" | ") + "). Yakin konfirmasi & tandai " + chapLabel + " selesai?";
+        }
+        if (confirmPanel) confirmPanel.classList.add("show");
+      });
+    }
+
+    if (confirmYesBtn) {
+      confirmYesBtn.addEventListener("click", function () {
+        saveDraft(true);
+        hidePanels();
+        showConfirmedMessage();
+      });
+    }
+
+    if (confirmCancelBtn) {
+      confirmCancelBtn.addEventListener("click", hidePanels);
+    }
+
+    if (resetTrigger) {
+      resetTrigger.addEventListener("click", function () {
+        if (confirmPanel) confirmPanel.classList.remove("show");
+        if (resetPanel) resetPanel.classList.add("show");
+      });
+    }
+
+    if (resetYesBtn) {
+      resetYesBtn.addEventListener("click", function () {
+        state = { quick: "", checks: [], dayNotes: [], note: "", confirmed: false, savedAt: "" };
+        safeRemove(storageKey);
+        for (var q = 0; q < quickBtns.length; q++) {
+          quickBtns[q].classList.remove("selected");
+          quickBtns[q].setAttribute("aria-pressed", "false");
+        }
+        for (var c = 0; c < checkboxes.length; c++) {
+          checkboxes[c].checked = false;
+          syncRowHighlight(checkboxes[c]);
+        }
+        for (var d2 = 0; d2 < dayNotes.length; d2++) {
+          dayNotes[d2].value = "";
+        }
+        if (textarea) textarea.value = "";
+        hidePanels();
+        if (autosavePill) autosavePill.textContent = "Siap diisi";
+        if (statusBanner) {
+          statusBanner.textContent = "Isian " + chapLabel + " berhasil dikosongkan. Kamu bisa isi ulang kapan pun kamu siap.";
+          statusBanner.classList.add("show");
+        }
+        refreshProgressUI();
+      });
+    }
+
+    if (resetCancelBtn) {
+      resetCancelBtn.addEventListener("click", hidePanels);
+    }
+  }
+
+  // =========================================================================
+  // 5. SIMPAN HASIL REFLEKSIKU (PDF)
+  // =========================================================================
+  var pdfModal = document.getElementById("pdf-modal");
+  var openPdfBtn = document.getElementById("open-pdf-modal");
+  var closingPdfBtn = document.getElementById("closing-pdf-btn");
+  var closePdfBtn = document.getElementById("close-pdf-modal");
+  var triggerPrintBtn = document.getElementById("trigger-print-pdf");
+  var modalSummaryList = document.getElementById("modal-summary-list");
+  var printSheet = document.getElementById("print-reflection-sheet");
+
+  function buildReflectionSummary() {
+    var reader = (safeGet(KEY_NAME) || "").trim() || "Pembaca Pulang dari Ruang Tunggu Validasi";
+    var zones = document.querySelectorAll(".interactive-zone[data-chapter]");
+    var modalHtml = [];
+    var printHtml = [];
+
+    var doneMain = 0;
+    for (var d = 1; d <= 10; d++) {
+      var s = getJSON(KEY_PREFIX + "bab" + d);
+      if (s && s.confirmed) doneMain++;
+    }
+
+    printHtml.push(
+      '<div style="background:#EBF4FB;border-radius:16px;padding:18px 20px;margin-bottom:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+      '<h1 style="font-size:20px;margin:0 0 6px 0;">Jurnal Refleksi Pribadi: Pulang dari Ruang Tunggu Validasi</h1>' +
+      '<p style="margin:0;font-size:13px;">Milik: <strong>' + escapeHtml(reader) + '</strong> | Dicetak: ' + formatDate() + ' | Progres: ' + doneMain + ' dari 10 Bab Selesai</p>' +
+      '</div>'
+    );
+
+    var anyFilled = false;
+    for (var i = 0; i < zones.length; i++) {
+      var z = zones[i];
+      var cid = z.getAttribute("data-chapter");
+      var clabel = z.getAttribute("data-chap-label");
+      var promptText = z.getAttribute("data-prompt") || "Catatan Refleksi";
+      var st = getJSON(KEY_PREFIX + cid) || { quick: "", checks: [], dayNotes: [], note: "", confirmed: false };
+      var cbs = z.querySelectorAll(".check-row span");
+      var checkedLabels = [];
+      for (var j = 0; j < cbs.length; j++) {
+        if (st.checks && st.checks[j]) checkedLabels.push(cbs[j].textContent.trim());
+      }
+
+      var dayNotesHtml = "";
+      var filledDayNotes = [];
+      if (st.dayNotes && st.dayNotes.length > 0) {
+        for (var dn = 0; dn < st.dayNotes.length; dn++) {
+          if (st.dayNotes[dn] && st.dayNotes[dn].trim()) {
+            filledDayNotes.push("Hari " + (dn + 1) + ": " + st.dayNotes[dn].trim());
+          }
+        }
+        if (filledDayNotes.length > 0) {
+          dayNotesHtml = '<p style="margin:4px 0;"><strong>Catatan Rasaku (7 Hari):</strong><br/>' + filledDayNotes.map(escapeHtml).join("<br/>") + '</p>';
+        }
+      }
+
+      var hasContent = Boolean(st.quick || checkedLabels.length > 0 || filledDayNotes.length > 0 || (st.note && st.note.trim()) || st.confirmed);
+      if (hasContent) anyFilled = true;
+
+      var statusText = st.confirmed ? "Selesai & Dikonfirmasi" : (hasContent ? "Draf Tersimpan" : "Belum Diisi");
+      var noteDisplay = (st.note && st.note.trim()) ? escapeHtml(st.note.trim()) : "(Belum ada curhatan tertulis)";
+      var quickHtml = st.quick ? '<p style="margin:4px 0;"><strong>Cek Cepat:</strong> ' + escapeHtml(st.quick) + '</p>' : '';
+      var checkHtml = checkedLabels.length
+        ? '<p style="margin:4px 0;"><strong>Ceklis Terpenuhi (' + checkedLabels.length + '/' + cbs.length + '):</strong> ' + escapeHtml(checkedLabels.join(" | ")) + '</p>'
+        : '<p style="margin:4px 0;"><strong>Ceklis:</strong> 0/' + cbs.length + '</p>';
+
+      modalHtml.push(
+        '<div class="summary-entry">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<strong>' + escapeHtml(clabel) + '</strong>' +
+            '<span class="pill-tag" style="margin:0;font-size:0.74rem;">' + statusText + '</span>' +
+          '</div>' +
+          quickHtml + checkHtml + dayNotesHtml +
+          '<div class="summary-entry-white"><strong>' + escapeHtml(promptText) + '</strong><br/>' + noteDisplay + '</div>' +
+        '</div>'
+      );
+
+      if (hasContent) {
+        printHtml.push(
+          '<div class="print-box">' +
+            '<div style="font-weight:700;font-size:14px;margin-bottom:4px;">' + escapeHtml(clabel) + ' (' + statusText + ')</div>' +
+            '<div style="font-size:12.5px;">' + quickHtml + checkHtml + dayNotesHtml + '</div>' +
+            '<div class="print-note"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;">' + escapeHtml(promptText) + '</div><div style="font-size:12.5px;">' + noteDisplay + '</div></div>' +
+          '</div>'
+        );
+      }
+    }
+
+    if (!anyFilled) {
+      printHtml.push('<div class="print-box"><p style="margin:0;font-size:13px;">Belum ada bab yang diisi. Mulai dari satu ceklis atau satu kalimat refleksi dulu ya.</p></div>');
+    }
+
+    printHtml.push('<p style="text-align:center;font-size:11.5px;font-weight:700;margin-top:16px;">Pulang dari Ruang Tunggu Validasi | by Imam Nur Hidayat (imam bercerita) | Follow TikTok &amp; YouTube @imambercerita</p>');
+
+    modalSummaryList.innerHTML = modalHtml.join("");
+    printSheet.innerHTML = printHtml.join("");
+  }
+
+  function openPdfModal() {
+    buildReflectionSummary();
+    pdfModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePdfModal() {
+    pdfModal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  function initPdfExport() {
+    if (openPdfBtn) openPdfBtn.addEventListener("click", openPdfModal);
+    if (closingPdfBtn) closingPdfBtn.addEventListener("click", openPdfModal);
+    if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfModal);
+    if (pdfModal) {
+      pdfModal.addEventListener("click", function (e) {
+        if (e.target === pdfModal) closePdfModal();
+      });
+    }
+    if (triggerPrintBtn) {
+      triggerPrintBtn.addEventListener("click", function () {
+        buildReflectionSummary();
+        document.body.classList.add("printing-reflections");
+        window.print();
+        setTimeout(function () {
+          document.body.classList.remove("printing-reflections");
+        }, 600);
+      });
+    }
+    window.addEventListener("afterprint", function () {
+      document.body.classList.remove("printing-reflections");
+    });
+  }
+
+  // =========================================================================
+  // BOOTSTRAP ALL FEATURES
+  // =========================================================================
+  document.addEventListener("DOMContentLoaded", function () {
+    initPreferences();
+    initReaderName();
+    var zones = document.querySelectorAll(".interactive-zone[data-chapter]");
+    for (var i = 0; i < zones.length; i++) {
+      initChapterZone(zones[i]);
+    }
+    refreshProgressUI();
+    initPdfExport();
+  });
+})();
+</script>
+</body>
+</html>
